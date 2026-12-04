@@ -576,7 +576,8 @@ h1::after{content:"✦" / "";display:inline-block;margin-left:.25em;font-size:.5
  .chip::after{content:"";position:absolute;inset:-2px 0}
  /* link-style buttons, the Sort pill and the title's page switcher look the same but get a 44px-tall hit area (antislop audit, R-03) */
  :is(.lk,#smenu>summary,#pmenu>summary){position:relative}
- :is(.lk,#smenu>summary,#pmenu>summary)::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+ /* ::before, not ::after: the Sort pill's and the page switcher's ::after is their chevron, which this turned into pink lines */
+ :is(.lk,#smenu>summary,#pmenu>summary)::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
  .segb,button.p{min-height:44px}
  .fav{width:44px;height:44px;margin:-8px -12px -8px -6px}
 }
