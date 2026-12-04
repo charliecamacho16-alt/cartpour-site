@@ -732,8 +732,8 @@ html[data-motion="reduce"] .pglass circle{opacity:1}html[data-motion="reduce"] .
 }
 @keyframes fadein{from{opacity:0}}
 /* ===== Landscape windows up to 800px tall (phones and tablets held sideways, app panes, shorter laptop screens): the drinks get the room.
-   A tighter top (header, ticker, headline), slimmer sticky bars and floating buttons, and the A–Z strips wrap into columns of at most
-   12 letters (--r, set by script) so each letter stays tappable ===== */
+   A tighter top (header, ticker, headline), slimmer sticky bars and floating buttons. The A–Z strips fold into columns only below
+   520px (next block): a laptop window is 650–750px tall and fits the whole column ===== */
 @media(orientation:landscape) and (max-height:800px){
  main{padding-top:10px}
  .top{margin-bottom:10px}
@@ -743,6 +743,14 @@ html[data-motion="reduce"] .pglass circle{opacity:1}html[data-motion="reduce"] .
  #rnowbox{margin-bottom:12px}
  #out>.jb{padding-top:6px;padding-bottom:12px}
  .totop{width:40px;height:40px}.peek{height:40px}
+ /* one A–Z column that fits the window: the letters share the height, up to 22px each */
+ :is(#azs,#oaz){max-block-size:calc(100svh - 32px)}
+ .azw:has(#rsug .cg) #azs{top:16px}
+ :is(#azs,#oaz) button{flex:0 1 22px!important;height:auto!important;min-height:0}
+}
+/* windows too short for one column (phones held sideways): the A–Z strips wrap into columns of at most 12 letters (--r, set by
+   script) so each letter stays tappable; scrubber() and dock() work by column */
+@media(orientation:landscape) and (max-height:520px){
  :is(#azs,#oaz){display:grid!important;grid-auto-flow:column;grid-template-rows:repeat(var(--r,12),20px);max-block-size:none;padding:6px 4px;border-radius:18px}
  :is(#azs,#oaz) button{height:20px!important;min-width:30px!important;font-size:12px}
  .azw:has(#rsug .cg) #azs{top:12px}
