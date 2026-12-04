@@ -85,16 +85,17 @@ h2 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.1; letter-spacing: -.02
 #story .rail { display: flex; gap: 6px; margin: 0 0 18px; }
 #story .rail i { flex: 1; height: 4px; border-radius: 9px; background: var(--rule); overflow: hidden; position: relative; }
 #story .rail b { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0); background: var(--hot); }
-#story .words { position: relative; min-height: 210px; }
+#story .words { position: relative; min-height: 220px; } /* the steps overlap here: as tall as the longest one (4 lines with heading) */
 #story .sw { position: absolute; inset: 0 auto auto 0; opacity: 0; transform: translateY(16px); transition: opacity 300ms, transform 360ms cubic-bezier(.23,1,.32,1); }
 #story .sw.on { opacity: 1; transform: none; }
 #story .sw small { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #fff; background: var(--hot); font: 700 14px system-ui, sans-serif; margin-bottom: 10px; }
 #story .sw h3 { font-size: clamp(26px, 3.6vw, 38px); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 8px; }
 #story .sw p { color: var(--muted); margin: 0; max-width: 40ch; }
-@media (max-width: 759px) { #story .words { min-height: 170px; } #story .sw h3 { font-size: 24px; } #story .sw p { font-size: 15px; } }
+@media (max-width: 759px) { #story .words { min-height: 190px; } #story .sw h3 { font-size: 24px; } #story .sw p { font-size: 15px; } }
 #story .sphone { position: relative; width: min(320px, 78vw); margin: 0 auto; aspect-ratio: 9 / 18.5; border-radius: 48px; padding: 11px; background: linear-gradient(160deg, #2a2140, #0b0718 60%);
   box-shadow: 0 0 0 1px rgba(255,255,255,.14), inset 0 1px 0 rgba(255,255,255,.18), 0 30px 70px rgba(76,29,149,.3); }
-@media (max-width: 759px) { #story .sphone { width: min(230px, 58vw); } }
+/* phones: the mockup also shrinks with the screen height (header, padding, rail and the step text take about 330px), so short phones fit */
+@media (max-width: 759px) { #story .sphone { width: min(230px, 58vw, calc((100svh - 330px) * 9 / 18.5)); } }
 #story .sphone::before { content: ""; position: absolute; top: 21px; left: 50%; width: 84px; height: 22px; margin-left: -42px; border-radius: 99px; background: #0b0718; z-index: 3; }
 #story .sscr { position: relative; height: 100%; border-radius: 38px; overflow: hidden; color: #1d1530; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
   background: radial-gradient(90% 50% at 0 0, #ffd3f3, transparent 70%), radial-gradient(80% 50% at 100% 0, #c6f1ff, transparent 70%), radial-gradient(90% 60% at 50% 100%, #e2d3ff, transparent 70%), #f6f1ff; }
