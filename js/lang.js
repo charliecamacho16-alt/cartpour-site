@@ -5,7 +5,8 @@
   const es = document.documentElement.lang.startsWith('es');
   let pick = null;
   try { pick = localStorage.getItem('siteLang'); } catch (e) {}
-  if (!es && !pick && /^es/i.test(navigator.language)) { location.replace('/es/' + location.hash); return; }
+  // only on arrival from outside the site: with storage blocked the EN link can't save the choice, and it bounced back to /es/
+  if (!es && !pick && /^es/i.test(navigator.language) && !document.referrer.startsWith(location.origin)) { location.replace('/es/' + location.hash); return; }
   document.addEventListener('click', e => {
     const a = e.target.closest('a');
     if (!a) return;
