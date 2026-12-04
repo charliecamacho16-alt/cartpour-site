@@ -28,8 +28,11 @@ csp = ("default-src 'self'; script-src 'self' " + hashes + " https://gc.zgo.at; 
 assert html.count('<meta charset="utf-8">') == 1, 'expected one charset meta'
 html = html.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{csp}">')
 (here / 'app' / 'index.html').write_bytes(html.encode('utf-8'))  # bytes: Windows newline translation would break the hashes
-# a new cache name per page version, so a returning visitor gets the update on their next visit
-ver = hashlib.sha256(html.encode()).hexdigest()[:10]
+# the Spanish recipe text, which the page loads only in Spanish (sw.js precaches it for offline use)
+es = (src.parent / 'es-data.js').read_bytes()
+(here / 'app' / 'es-data.js').write_bytes(es)
+# a new cache name per page version (either file), so a returning visitor gets the update on their next visit
+ver = hashlib.sha256(html.encode() + es).hexdigest()[:10]
 sw = here / 'app' / 'sw.js'
 sw.write_text(re.sub(r"const V='[^']*'", f"const V='cartpour-{ver}'", sw.read_text(encoding='utf-8')), encoding='utf-8')
 print('app/index.html', len(html) // 1024, 'KB; cache', ver)
