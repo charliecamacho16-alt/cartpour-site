@@ -41,6 +41,10 @@ if (SM) {
     e.preventDefault(); go(a.hash, true); history.replaceState(null, '', a.hash || location.pathname);
   });
   if (location.hash) addEventListener('load', () => go(location.hash, false));
+  // Tab to a link below the fold makes the browser scroll the fixed wrapper itself, behind the smoother's back, which left the
+  // page offset for good (the hero unreachable until a reload): fold any such scroll back into the smoother
+  const wrap = document.getElementById('smooth-wrapper');
+  wrap.addEventListener('scroll', () => { const y = wrap.scrollTop; if (!y) return; wrap.scrollTop = 0; SM.scrollTo(SM.scrollTop() + y, false); });
 }
 (() => {
   const $ = id => document.getElementById(id);
