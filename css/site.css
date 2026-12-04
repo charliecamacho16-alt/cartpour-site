@@ -132,7 +132,7 @@ h2 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.1; letter-spacing: -.02
 /* gradient text paints only inside the line box: room below so g, y and p keep their tails */
 h1, .zp h2 { padding-bottom: .12em; }
 .zp h2 { background: var(--zp); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.zp img { width: 100%; max-width: 260px; margin: 0 auto; }
+.zp img { width: 100%; max-width: 260px; margin: 0 auto; aspect-ratio: 1080 / 2100; } /* the lazy image keeps its box before it loads (width/height attributes alone don't count once CSS sizes it) */
 details { border-bottom: 1px solid var(--rule); padding: 8px 0; } /* the summary below is the 44px tap target; the padding moved into it */
 details:first-of-type { border-top: 1px solid var(--rule); }
 summary { cursor: pointer; font-weight: 600; font-size: 18px; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; }
