@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YiP3nV6NhmRCZWJhpuy4dPrNBZ3dYj61+MakPjQQsyo=' 'sha256-pf7tWOrsE9b2tkrGNE1FEjE5xIRVj3W/zCRET+RrMQk=' 'sha256-92lzDv0ckTbQpsw28oyxPnc/07UnkhSS7nHuO0DyXNU=' 'sha256-4iv61Sg6osIMXswgMflRsudp3EG0elq0yeB+uyobdyY=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cart-pour.goatcounter.com; connect-src 'self' https://cart-pour.goatcounter.com; font-src 'self' data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YiP3nV6NhmRCZWJhpuy4dPrNBZ3dYj61+MakPjQQsyo=' 'sha256-pf7tWOrsE9b2tkrGNE1FEjE5xIRVj3W/zCRET+RrMQk=' 'sha256-92lzDv0ckTbQpsw28oyxPnc/07UnkhSS7nHuO0DyXNU=' 'sha256-YzNYhbNQGkuOWvIh4HwkktOLiK3nGLo1j06ZZaVBijo=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cart-pour.goatcounter.com; connect-src 'self' https://cart-pour.goatcounter.com; font-src 'self' data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CartPour</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff4fc8'/%3E%3Cstop offset='.5' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='14' cy='14' r='14' fill='url(%23g)'/%3E%3Cpath d='M7.5 8.5h13L14 15.5z' fill='white'/%3E%3Cpath d='M14 15.5v5.5M10.5 21h7' stroke='white' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
@@ -2589,7 +2589,11 @@ function fitRows(id){const box=$(id),all=fitRows.all||(fitRows.all={}),items=[..
  if(rows()<=3)return;
  const t=document.createElement('button');t.type='button';t.className='chip mtg';t.dataset.mtg=id;box.append(t);
  if(all[id]){t.textContent='Show less';return}
- let n=0;do{items[items.length-1-n].hidden=true;n++;t.textContent=`+${n} more`}while(rows()>3&&n<items.length)}
+ // one measure finds the first pill on row 4 and hides from there at once (hiding one at a time and re-measuring forced a layout
+ // per pill: 44 ms for 30 bottles); the loop then only hides a pill or two more if "+N more" itself wraps to row 4
+ const tops=items.map(x=>x.offsetTop),row4=[...new Set(tops)][3],k=row4===undefined?items.length:tops.indexOf(row4);
+ let n=items.length-k;for(let i=k;i<items.length;i++)items[i].hidden=true;t.textContent=`+${n} more`;
+ while(rows()>3&&n<items.length){n++;items[items.length-n].hidden=true;t.textContent=`+${n} more`}}
 const refit=()=>{fitRows('mine');fitRows('zmine')};addEventListener('resize',()=>requestAnimationFrame(refit));
 const MOST=(()=>{const n={};MAIN.forEach(c=>c.i.forEach(x=>{if(x.k!=='water'&&x.k!=='ice')n[x.k]=(n[x.k]||0)+1}));return Object.keys(n).sort((a,b)=>n[b]-n[a]).slice(0,24)})();
 // quick jumps: the result section headings (Two ingredients away sits inside its dropdown's summary)
