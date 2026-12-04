@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YiP3nV6NhmRCZWJhpuy4dPrNBZ3dYj61+MakPjQQsyo=' 'sha256-pf7tWOrsE9b2tkrGNE1FEjE5xIRVj3W/zCRET+RrMQk=' 'sha256-92lzDv0ckTbQpsw28oyxPnc/07UnkhSS7nHuO0DyXNU=' 'sha256-AJ/V8Rzq/yRyKuYVl7ge8EoRT+LHHSa/T2MNnWaP654=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cart-pour.goatcounter.com; connect-src 'self' https://cart-pour.goatcounter.com; font-src 'self' data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YiP3nV6NhmRCZWJhpuy4dPrNBZ3dYj61+MakPjQQsyo=' 'sha256-pf7tWOrsE9b2tkrGNE1FEjE5xIRVj3W/zCRET+RrMQk=' 'sha256-92lzDv0ckTbQpsw28oyxPnc/07UnkhSS7nHuO0DyXNU=' 'sha256-UtC4P3Yd8gNuw5nO1TsKdBE0YD72RfymfCxsYgD++JY=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cart-pour.goatcounter.com; connect-src 'self' https://cart-pour.goatcounter.com; font-src 'self' data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CartPour</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff4fc8'/%3E%3Cstop offset='.5' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='14' cy='14' r='14' fill='url(%23g)'/%3E%3Cpath d='M7.5 8.5h13L14 15.5z' fill='white'/%3E%3Cpath d='M14 15.5v5.5M10.5 21h7' stroke='white' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
@@ -470,7 +470,9 @@ html[data-page="zero"] .tick,.tick[hidden]{display:none}
 .pg:empty{display:none}
 #zp{display:none}
 :root[data-page="zero"] #zp{display:block}
-:root[data-page="zero"] :is(.tabs,#greet,#greet2,#t1,#t2,#peek,#rnowbox){display:none!important}
+:root[data-page="zero"] :is(#greet,#greet2,#t1,#peek,#rnowbox){display:none!important}
+/* Zero Proof keeps the tabs: My ingredients is its own shelf (#zp), Find a recipe is the shared #t2 searching the mocktails */
+:root[data-page="zero"]:has(#t2:not([hidden])) #zp{display:none!important}
 #zq{max-width:520px}
 #zsum{margin:12px 0 0;font-size:14px;color:var(--muted)}
 #zout>h2{display:flex;align-items:baseline;gap:8px;margin:20px 0 -4px;font:600 19px var(--serif)}
@@ -938,7 +940,7 @@ const ES={
 "Recipe and steps":"Receta y pasos","Ingredients":"Ingredientes","Steps":"Pasos","(missing)":"(falta)","Servings":"Porciones","Units":"Unidades","Origin:":"Origen:","Origin not certain":"Origen incierto","Brand recipe":"Receta de la marca","Common cocktail":"Cóctel común","How to serve":"Cómo servir","Best served":"Mejor servido","Mixes with":"Se mezcla con","Hide them":"Ocultarlas","Show them":"Mostrarlas","Vodka":"Vodka","Gin":"Ginebra","Rum":"Ron","Tequila":"Tequila","Whiskey":"Whiskey","Cognac":"Coñac","Liqueurs & schnapps":"Licores y schnapps","Aperitifs":"Aperitivos","Brandy":"Brandy","Mezcal":"Mezcal","Cachaça":"Cachaça","Pisco":"Pisco","Grappa":"Grappa",
 "Drunk straight":"Solo","Served chilled":"Frío","Served with ice":"Con hielo","Served with water":"Con agua","Served hot":"Caliente","cold water (it turns milky white)":"agua fría (se vuelve blanca y lechosa)","warm apple cider, ginger ale":"sidra de manzana caliente, ginger ale",
 // find a recipe
-"Search recipes":"Buscar recetas","Type a cocktail, e.g. Negroni…":"Escribe un cóctel, p. ej. Negroni…","Look up a cocktail":"Buscar un cóctel","Jump to letter":"Ir a la letra","Shuffle a recipe":"Receta al azar","Clear and show all recipes":"Borrar y mostrar todas las recetas","Show all recipes":"Mostrar todas las recetas",
+"Search recipes":"Buscar recetas","Type a cocktail, e.g. Negroni…":"Escribe un cóctel, p. ej. Negroni…","Look up a cocktail":"Buscar un cóctel","Type a mocktail, e.g. Shirley Temple…":"Escribe un mocktail, p. ej. Shirley Temple…","Look up a mocktail":"Buscar un mocktail","Jump to letter":"Ir a la letra","Shuffle a recipe":"Receta al azar","Clear and show all recipes":"Borrar y mostrar todas las recetas","Show all recipes":"Mostrar todas las recetas",
 // zero proof
 "Non-alcoholic drinks: all the flavor, none of the proof.":"Bebidas sin alcohol: todo el sabor, nada de alcohol.","Your shelf":"Tu estante","Select what you have for mocktails. Water and ice are assumed. This shelf is separate from the bar.":"Marca lo que tienes para mocktails. Se cuenta con agua y hielo. Este estante es independiente de la barra.","Search, e.g. mint or ginger…":"Busca, p. ej. menta o jengibre…","Search Zero Proof drinks":"Buscar bebidas sin alcohol","Ready to make":"Listas para preparar","Everything else":"Todo lo demás","No drinks match that. Try one word, like an ingredient.":"Ninguna bebida coincide. Prueba con una palabra, como un ingrediente.","Juices":"Jugos","Sodas & sparkling":"Refrescos y burbujas","Syrups & sweeteners":"Jarabes y endulzantes","Fruit & herbs":"Frutas y hierbas","Dairy, coffee & tea":"Lácteos, café y té","Spices & pantry":"Especias y despensa",
 // November 2026 additions (strips, quick jumps, accessibility, first-open steps)
@@ -979,6 +981,7 @@ const ESRX=[
  [/^Source: (.+)$/,(m,s)=>'Fuente: '+(SES[s]||s)],
  [/^Not in my recipe book yet: (.+)\. Check the spelling, or pick it from the shelves below\.$/,(m,l)=>'Aún no está en mi recetario: '+l+'. Revisa la ortografía o elígelo de los estantes de abajo.'],
  [/^No cocktail matching “(.+)” yet\. Check the spelling, or try another name it goes by\.$/,(m,v)=>'Aún no hay ningún cóctel que coincida con “'+v+'”. Revisa la ortografía o prueba otro de sus nombres.'],
+ [/^No mocktail matching “(.+)” yet\. Check the spelling, or try another name it goes by\.$/,(m,v)=>'Aún no hay ningún mocktail que coincida con “'+v+'”. Revisa la ortografía o prueba otro de sus nombres.'],
  [/^(\d+) ready to make · (\d+) one ingredient away$/,(m,a,b)=>a+' listas para preparar · '+b+' a un ingrediente'],
  [/^(.+) brands$/,(m,g)=>'Marcas de '+(ES[g]||g).toLowerCase()],
  [/^(.+), (\d+) brand recipes?$/,(m,b,n)=>b+', '+n+' '+pls(n,'receta de la marca','recetas de la marca')],
@@ -2733,8 +2736,10 @@ document.addEventListener('change',e=>{if(e.target.id==='strict'){strict=e.targe
 const setTheme=t=>{const h=document.documentElement;t?h.dataset.theme=t:delete h.dataset.theme;try{t?localStorage.setItem('barTheme',t):localStorage.removeItem('barTheme')}catch(e){}
  document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=(t||(m.media.includes('dark')?'dark':'light'))==='dark'?(h.dataset.page==='zero'?'#031a17':'#0a0618'):(h.dataset.page==='zero'?'#f2fdf6':'#f6f1ff'))};
 setTheme(document.documentElement.dataset.theme||'');
-const syncPage=()=>{const z=document.documentElement.dataset.page==='zero';document.querySelectorAll('[data-pg]').forEach(b=>b.closest('.spanel')&&b.setAttribute('aria-pressed',(b.dataset.pg==='zero')===z));$('pgname').textContent=z?'Zero Proof':''};
-const setPage=p=>{const h=document.documentElement;SCR[here()]=scrollY;p==='zero'?h.dataset.page='zero':delete h.dataset.page;try{localStorage.setItem('barPage',p)}catch(e){}setTheme(h.dataset.theme||'');syncPage();refit();$('pmenu').open=false;scrollTo({top:SCR[here()]||0,behavior:'instant'})};
+const syncPage=()=>{const z=document.documentElement.dataset.page==='zero';document.querySelectorAll('[data-pg]').forEach(b=>b.closest('.spanel')&&b.setAttribute('aria-pressed',(b.dataset.pg==='zero')===z));$('pgname').textContent=z?'Zero Proof':'';
+ const r=$('rq');r.placeholder=z?'Type a mocktail, e.g. Shirley Temple…':'Type a cocktail, e.g. Negroni…';r.setAttribute('aria-label',z?'Look up a mocktail':'Look up a cocktail')}; // $('rq'): this runs at load, before const rq
+const setPage=p=>{const h=document.documentElement;SCR[here()]=scrollY;p==='zero'?h.dataset.page='zero':delete h.dataset.page;try{localStorage.setItem('barPage',p)}catch(e){}setTheme(h.dataset.theme||'');syncPage();refit();$('pmenu').open=false;
+ if(!$('t2').hidden){if(!BOOK().some(c=>c.n===rq.value))rq.value='';look()} /* Find a recipe stays open and switches to this page's book */scrollTo({top:SCR[here()]||0,behavior:'instant'})};
 syncPage();
 // one sheet, two doors: ★ shows only Favorites, ⚙ only Settings (data-v); the one you open is unfolded
 const openSheet=v=>{const s=$('settings');s.dataset.v=v;s.setAttribute('aria-label',v==='fav'?'Favorites':'Settings');$(v==='fav'?'favd':'setd').open=true;
@@ -2820,23 +2825,25 @@ function greet(){
 const SCR={},here=()=>(document.documentElement.dataset.page||'bar')+($('t2').hidden?'t1':'t2'); // scroll position per page and tab
 const tab=id=>{SCR[here()]=scrollY;if(id==='t1'&&location.hash.startsWith('#r/'))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}['t1','t2'].forEach(i=>$(i).hidden=i!==id);document.querySelector('.tabs').dataset.active=id;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===id));if(id==='t2')look();else refit();greet();scrollTo({top:SCR[here()]||0,behavior:'instant'})};
 const names=c=>[c.n,...c.aka.split(', ').filter(Boolean)].map(strip);
-const find=v=>DB.filter(c=>names(c).some(n=>n.includes(v)));
+const BOOK=()=>document.documentElement.dataset.page==='zero'?ZDB:DB; // Find a recipe searches the book of the page you are on
+const find=v=>BOOK().filter(c=>names(c).some(n=>n.includes(v)));
 const pick=v=>{const m=find(v);return m.find(c=>names(c).includes(v))||m.filter(c=>!c.of).sort((a,b)=>(strip(a.n).includes(v)?0:1)-(strip(b.n).includes(v)?0:1)||a.n.length-b.n.length||a.n.localeCompare(b.n))[0]||m[0]};
 // Recipe links: a shown recipe puts #r/<name> in the address, so it can be shared and Back returns to the list
 const slug=n=>strip(n).replace(/ /g,'-');
-const fromHash=()=>{const m=location.hash.match(/^#r\/(.+)/);return m&&DB.find(c=>slug(c.n)===decodeURIComponent(m[1]))};
+const fromHash=()=>{const m=location.hash.match(/^#r\/(.+)/);return m&&[...DB,...ZDB].find(c=>slug(c.n)===decodeURIComponent(m[1]))}; // a mocktail link opens on Zero Proof (openHash)
 // nav: 'push' adds a history step (a recipe picked by tap), 'replace' updates the address in place (typing), 'none' leaves it (Back/Forward)
-let RECENT=[];try{RECENT=JSON.parse(localStorage.getItem('barRecent')||'[]').filter(n=>DB.some(c=>c.n===n))}catch(e){}
+let RECENT=[];try{RECENT=JSON.parse(localStorage.getItem('barRecent')||'[]').filter(n=>DB.some(c=>c.n===n)||ZDB.some(c=>c.n===n))}catch(e){}
 const saveRecent=n=>{RECENT=[n,...RECENT.filter(x=>x!==n)].slice(0,5);try{localStorage.setItem('barRecent',JSON.stringify(RECENT))}catch(e){}};
 const lt=n=>{const l=n.normalize('NFD')[0].toUpperCase();return/[A-Z]/.test(l)?l:'#'}; // a drink's index letter; digits go under #
-function look(n,nav=n?'push':'replace'){if(n)rq.value=DB.find(c=>c.n===n).n;if(rq.value)setShut(false);const v=strip(rq.value),m=find(v);const p=m.find(c=>names(c).includes(v))||(m.length===1?m[0]:null);
+function look(n,nav=n?'push':'replace'){if(n)rq.value=(BOOK().find(c=>c.n===n)||{n}).n;if(rq.value)setShut(false);const v=strip(rq.value),m=find(v);const p=m.find(c=>names(c).includes(v))||(m.length===1?m[0]:null);
  $('rclr').hidden=!rq.value;
  if(p)saveRecent(p.n);
- $('recent').innerHTML=!v&&RECENT.length?'<p class="lab">Recently viewed</p><div class="row">'+RECENT.map(n=>`<button class="chip" data-r="${n}" translate="no">${n}</button>`).join('')+'</div>':'';
+ const rec=RECENT.filter(n=>BOOK().some(c=>c.n===n)); // each page lists its own recent drinks
+ $('recent').innerHTML=!v&&rec.length?'<p class="lab">Recently viewed</p><div class="row">'+rec.map(n=>`<button class="chip" data-r="${n}" translate="no">${n}</button>`).join('')+'</div>':'';
  let L; // the full list (nothing typed) is A–Z, so a letter heading goes in wherever the first letter changes; digits go under #
  $('rsug').innerHTML=m.filter(c=>c!==p).map(c=>{const k=lt(c.n);return(!v&&k!==L?`<p class="cg">${L=k}</p>`:'')+`<button class="chip" data-r="${c.n}" title="${c.n}" translate="no">${c.n}</button>`}).join('');
  $('azs').innerHTML=[...$('rsug').querySelectorAll('.cg')].map(h=>`<button type="button" data-az="${h.textContent}" aria-label="${h.textContent}"><i>${h.textContent}</i></button>`).join('');$('azs').style.setProperty('--r',azRows($('azs').children.length));
- $('rec').innerHTML=p?'<div class="c">'+recipe(p,1)+'</div>':(v&&!m.length?`<p class="mu">No cocktail matching “${v}” yet. Check the spelling, or try another name it goes by.</p>`:'');
+ $('rec').innerHTML=p?'<div class="c">'+recipe(p,1)+'</div>':(v&&!m.length?`<p class="mu">No ${BOOK()===ZDB?'mocktail':'cocktail'} matching “${v}” yet. Check the spelling, or try another name it goes by.</p>`:'');
  const h=p?'#r/'+slug(p.n):'';if(nav!=='none'&&h!==location.hash&&(h||location.hash.startsWith('#r/')))try{history[nav+'State'](null,'',h||location.pathname+location.search)}catch(e){} /* sandboxed frames (about:srcdoc) refuse URL changes */}
 rq.oninput=()=>look();
 new MutationObserver(wake).observe($('rec'),{childList:true});
@@ -2918,7 +2925,7 @@ function dissolve(input,box,clear){const v=input.value;if(!v||matchMedia('(prefe
 // focus moves to Shuffle, since the × itself disappears; the field folds back to its pill only once the dissolve and its glow are done
 $('rclr').onclick=()=>{const d=dissolve(rq,$('rqm'),()=>{rq.value='';look()});setTimeout(()=>{if(!rq.value)setShut(true)},d?1000:0);$('rshuf').focus()};
 // Shuffle: a random recipe, never the one already showing
-$('rshuf').onclick=e=>{const b=e.currentTarget;b.style.setProperty('--turn',(+b.style.getPropertyValue('--turn')||0)+1);const can=sel.size?MAIN.filter(c=>!miss(c).length):[],l=(can.length>1?can:DB).filter(c=>c.n!==rq.value);look(l[Math.floor(Math.random()*l.length)].n)};
+$('rshuf').onclick=e=>{const b=e.currentTarget;b.style.setProperty('--turn',(+b.style.getPropertyValue('--turn')||0)+1);const z=BOOK()===ZDB,can=z?(zsel.size?ZDB.filter(c=>!zmiss(c).length):[]):(sel.size?MAIN.filter(c=>!miss(c).length):[]),l=(can.length>1?can:BOOK()).filter(c=>c.n!==rq.value);look(l[Math.floor(Math.random()*l.length)].n)};
 $('pmenu').onkeydown=e=>{if(e.key==='Escape'&&e.currentTarget.open){e.currentTarget.open=false;e.currentTarget.querySelector('summary').focus()}};
 $('smenu').onkeydown=e=>{if(e.key==='Escape'&&e.currentTarget.open){e.currentTarget.open=false;e.currentTarget.querySelector('summary').focus()}};
 rq.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const c=pick(strip(rq.value));if(c)look(c.n)}};
@@ -2969,7 +2976,7 @@ q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add(q.value)}};
 document.addEventListener('touchstart',()=>{},{passive:true});
 draw();
 // open the recipe a link names, and follow Back/Forward between recipes
-const openHash=()=>{const c=fromHash();if(c){rq.value=c.n;tab('t2');look(c.n,'none')}else if(!location.hash&&rq.value){rq.value='';look(undefined,'none');if(document.activeElement!==rq)setShut(true)}};
+const openHash=()=>{const c=fromHash();if(c){if(!!c.z!==(BOOK()===ZDB))setPage(c.z?'zero':'bar');rq.value=c.n;tab('t2');look(c.n,'none')}else if(!location.hash&&rq.value){rq.value='';look(undefined,'none');if(document.activeElement!==rq)setShut(true)}};
 openHash();addEventListener('popstate',openHash);
 </script>
 </body>
