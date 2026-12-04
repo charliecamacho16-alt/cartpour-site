@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YiP3nV6NhmRCZWJhpuy4dPrNBZ3dYj61+MakPjQQsyo=' 'sha256-pf7tWOrsE9b2tkrGNE1FEjE5xIRVj3W/zCRET+RrMQk=' 'sha256-92lzDv0ckTbQpsw28oyxPnc/07UnkhSS7nHuO0DyXNU=' 'sha256-UtC4P3Yd8gNuw5nO1TsKdBE0YD72RfymfCxsYgD++JY=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cart-pour.goatcounter.com; connect-src 'self' https://cart-pour.goatcounter.com; font-src 'self' data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YiP3nV6NhmRCZWJhpuy4dPrNBZ3dYj61+MakPjQQsyo=' 'sha256-pf7tWOrsE9b2tkrGNE1FEjE5xIRVj3W/zCRET+RrMQk=' 'sha256-92lzDv0ckTbQpsw28oyxPnc/07UnkhSS7nHuO0DyXNU=' 'sha256-4iv61Sg6osIMXswgMflRsudp3EG0elq0yeB+uyobdyY=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cart-pour.goatcounter.com; connect-src 'self' https://cart-pour.goatcounter.com; font-src 'self' data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CartPour</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff4fc8'/%3E%3Cstop offset='.5' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='14' cy='14' r='14' fill='url(%23g)'/%3E%3Cpath d='M7.5 8.5h13L14 15.5z' fill='white'/%3E%3Cpath d='M14 15.5v5.5M10.5 21h7' stroke='white' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
@@ -2824,7 +2824,9 @@ function greet(){
  $('peekt').innerHTML=r?`<b>${r}</b> ready to mix`:`<b>${o}</b> one bottle away`}
 const SCR={},here=()=>(document.documentElement.dataset.page||'bar')+($('t2').hidden?'t1':'t2'); // scroll position per page and tab
 const tab=id=>{SCR[here()]=scrollY;if(id==='t1'&&location.hash.startsWith('#r/'))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}['t1','t2'].forEach(i=>$(i).hidden=i!==id);document.querySelector('.tabs').dataset.active=id;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===id));if(id==='t2')look();else refit();greet();scrollTo({top:SCR[here()]||0,behavior:'instant'})};
-const names=c=>[c.n,...c.aka.split(', ').filter(Boolean)].map(strip);
+// Zero Proof name chips drop "Virgin" (the page already says it); the recipe card keeps the full name. Virgin Mary keeps it: "Mary" alone reads oddly
+const chipName=c=>!c.z||c.n==='Virgin Mary'?c.n:c.n.replace(/^Virgin /,'');
+const names=c=>[c.n,...c.aka.split(', ').filter(Boolean),...(c.z?[chipName(c)]:[])].map(strip); // typing "mojito" opens Virgin Mojito
 const BOOK=()=>document.documentElement.dataset.page==='zero'?ZDB:DB; // Find a recipe searches the book of the page you are on
 const find=v=>BOOK().filter(c=>names(c).some(n=>n.includes(v)));
 const pick=v=>{const m=find(v);return m.find(c=>names(c).includes(v))||m.filter(c=>!c.of).sort((a,b)=>(strip(a.n).includes(v)?0:1)-(strip(b.n).includes(v)?0:1)||a.n.length-b.n.length||a.n.localeCompare(b.n))[0]||m[0]};
@@ -2838,10 +2840,12 @@ const lt=n=>{const l=n.normalize('NFD')[0].toUpperCase();return/[A-Z]/.test(l)?l
 function look(n,nav=n?'push':'replace'){if(n)rq.value=(BOOK().find(c=>c.n===n)||{n}).n;if(rq.value)setShut(false);const v=strip(rq.value),m=find(v);const p=m.find(c=>names(c).includes(v))||(m.length===1?m[0]:null);
  $('rclr').hidden=!rq.value;
  if(p)saveRecent(p.n);
- const rec=RECENT.filter(n=>BOOK().some(c=>c.n===n)); // each page lists its own recent drinks
- $('recent').innerHTML=!v&&rec.length?'<p class="lab">Recently viewed</p><div class="row">'+rec.map(n=>`<button class="chip" data-r="${n}" translate="no">${n}</button>`).join('')+'</div>':'';
+ const rec=RECENT.map(n=>BOOK().find(c=>c.n===n)).filter(Boolean); // each page lists its own recent drinks
+ $('recent').innerHTML=!v&&rec.length?'<p class="lab">Recently viewed</p><div class="row">'+rec.map(c=>`<button class="chip" data-r="${c.n}" title="${c.n}" translate="no">${chipName(c)}</button>`).join('')+'</div>':'';
  let L; // the full list (nothing typed) is A–Z, so a letter heading goes in wherever the first letter changes; digits go under #
- $('rsug').innerHTML=m.filter(c=>c!==p).map(c=>{const k=lt(c.n);return(!v&&k!==L?`<p class="cg">${L=k}</p>`:'')+`<button class="chip" data-r="${c.n}" title="${c.n}" translate="no">${c.n}</button>`}).join('');
+ // Zero Proof's list is ordered by the chip names, so "Mojito" sits under M; the cocktail list keeps the data's order
+ const ls=!v&&BOOK()===ZDB?[...m].sort((a,b)=>chipName(a).localeCompare(chipName(b),'en',{sensitivity:'base'})):m;
+ $('rsug').innerHTML=ls.filter(c=>c!==p).map(c=>{const k=lt(chipName(c));return(!v&&k!==L?`<p class="cg">${L=k}</p>`:'')+`<button class="chip" data-r="${c.n}" title="${c.n}" translate="no">${chipName(c)}</button>`}).join('');
  $('azs').innerHTML=[...$('rsug').querySelectorAll('.cg')].map(h=>`<button type="button" data-az="${h.textContent}" aria-label="${h.textContent}"><i>${h.textContent}</i></button>`).join('');$('azs').style.setProperty('--r',azRows($('azs').children.length));
  $('rec').innerHTML=p?'<div class="c">'+recipe(p,1)+'</div>':(v&&!m.length?`<p class="mu">No ${BOOK()===ZDB?'mocktail':'cocktail'} matching “${v}” yet. Check the spelling, or try another name it goes by.</p>`:'');
  const h=p?'#r/'+slug(p.n):'';if(nav!=='none'&&h!==location.hash&&(h||location.hash.startsWith('#r/')))try{history[nav+'State'](null,'',h||location.pathname+location.search)}catch(e){} /* sandboxed frames (about:srcdoc) refuse URL changes */}
