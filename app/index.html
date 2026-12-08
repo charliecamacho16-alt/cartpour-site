@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qtUPiipHKGDt06RIxhRm3e8Ipj2eRy7ERCe4EEKDyXI=' 'sha256-pf7tWOrsE9b2tkrGNE1FEjE5xIRVj3W/zCRET+RrMQk=' 'sha256-92lzDv0ckTbQpsw28oyxPnc/07UnkhSS7nHuO0DyXNU=' 'sha256-BJz++YRM40weO3Pk9PTs4k7jSDDrnUVpLTlpJ0OM3BE=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cart-pour.goatcounter.com; connect-src 'self' https://cart-pour.goatcounter.com; font-src 'self' data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qtUPiipHKGDt06RIxhRm3e8Ipj2eRy7ERCe4EEKDyXI=' 'sha256-pf7tWOrsE9b2tkrGNE1FEjE5xIRVj3W/zCRET+RrMQk=' 'sha256-92lzDv0ckTbQpsw28oyxPnc/07UnkhSS7nHuO0DyXNU=' 'sha256-WeN42/kYm3Va9pCxFf3vJvSviToBY8iVWFqvnRQ+ZJQ=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cart-pour.goatcounter.com; connect-src 'self' https://cart-pour.goatcounter.com; font-src 'self' data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CartPour</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff4fc8'/%3E%3Cstop offset='.5' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='14' cy='14' r='14' fill='url(%23g)'/%3E%3Cpath d='M7.5 8.5h13L14 15.5z' fill='white'/%3E%3Cpath d='M14 15.5v5.5M10.5 21h7' stroke='white' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
@@ -1963,7 +1963,7 @@ function draw(){AZL=[];$('t1').classList.toggle('hasbar',sel.size>0); // phones:
   document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sm));
   document.querySelectorAll('[data-dir]').forEach(b=>{const o=b.dataset.dir===dir;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
   const sl=$('sval'),sv=sm==='az'?'':document.querySelector(`[data-s="${sm}"]`).textContent+' · '; // A–Z sits in a translate="no" span: browser translation read it as "Arizona"
-  if(sl.dataset.v!==sv+D){sl.dataset.v=sv+D;sl.textContent=sv;const d=document.createElement('span');d.translate=false;d.textContent=D;sl.append(d);sl.classList.remove('swap');void sl.offsetWidth;sl.classList.add('swap')} // replay the slide-in only when the choice changes
+  if(sl.dataset.v!==sv+D){const was=sl.dataset.v;sl.dataset.v=sv+D;sl.textContent=sv;const d=document.createElement('span');d.translate=false;d.textContent=D;sl.append(d);if(was){sl.classList.remove('swap');void sl.offsetWidth;sl.classList.add('swap')}} // replay the slide-in only when the choice changes, not on the first draw (offsetWidth forces a layout)
   const n=hit.length,ready=r.filter(x=>!x.m.length).length;
   GREET=sel.size?[all.filter(x=>!x.m.length).length,all.filter(x=>x.m.length===1).length]:null;greet();peek();
   // the first bottle on a phone keeps the shelf under your finger, so the headline that answers it is far above: say it here
