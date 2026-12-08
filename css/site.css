@@ -3,9 +3,11 @@
   --hot: linear-gradient(120deg, #d6168f, #7c3aed 55%, #0e7490); --zp: linear-gradient(120deg, #4d7c0f, #0f766e 55%, #b45309); } /* 700-weight stops: the brighter ones fell to 2.7:1 on the light card */
 @media (prefers-color-scheme: dark) { :root { --ink: #efe9fb; --muted: #b3a9c9; --ground: #0a0618; --card: rgba(255,255,255,.06); --edge: rgba(255,255,255,.14); --rule: rgba(255,255,255,.1); --link: #c4b5fd;
   --zp: linear-gradient(120deg, #65a30d, #0d9488 55%, #d97706); } }
-/* the app's own type (Bricolage Grotesque headings, Figtree text; SIL Open Font License, Latin subsets), so site and app read as one brand */
-@font-face { font-family: 'Bricolage Grotesque'; font-weight: 500 800; font-display: swap; src: url(/fonts/bricolage.woff2) format('woff2'); }
-@font-face { font-family: 'Figtree'; font-weight: 400 700; font-display: swap; src: url(/fonts/figtree.woff2) format('woff2'); }
+/* the app's own type (Bricolage Grotesque headings, Figtree text; SIL Open Font License, Latin subsets), so site and app read as one brand.
+   optional, not swap: the preloaded fonts are nearly always in time; a late one waits for the next page view instead of
+   rewrapping the headline and pushing the hero down (layout shift 0.04) */
+@font-face { font-family: 'Bricolage Grotesque'; font-weight: 500 800; font-display: optional; src: url(/fonts/bricolage.woff2) format('woff2'); }
+@font-face { font-family: 'Figtree'; font-weight: 400 700; font-display: optional; src: url(/fonts/figtree.woff2) format('woff2'); }
 :root { --sans: 'Figtree', system-ui, -apple-system, "Segoe UI", sans-serif; --display: 'Bricolage Grotesque', system-ui, -apple-system, "Segoe UI", sans-serif; }
 h1, h2, h3, .brand, .word, .scr .hl, #story .hl, #story .rc .t { font-family: var(--display); }
 * { box-sizing: border-box; }
