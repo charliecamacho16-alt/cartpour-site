@@ -122,7 +122,10 @@ if (SM) {
   if (SM) ScrollTrigger.create({ trigger: story, start: `top ${HEAD}px`, end: 'bottom bottom', pin: story.querySelector('.stage'), pinSpacing: false, onUpdate: render, onRefresh: render });
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(render); }, { passive: true });
   addEventListener('resize', render);
-  render();
+  // at the top the HTML is already step 1's first frame; drawing it anyway forced a ~190 ms layout on load. A # link or a
+  // restored scroll position (reload, Back) draws it now. Not scrollY: reading it forces the same layout
+  const nav = performance.getEntriesByType('navigation')[0];
+  if (location.hash || (nav && nav.type !== 'navigate')) render();
 })();
 
 // Footer wordmark: hover is CSS; this lights the letters a finger slides across, and sweeps the word once on arrival.
