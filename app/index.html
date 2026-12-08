@@ -775,7 +775,9 @@ html[data-text] .tick{margin-inline:calc(50% - 50vw/var(--z))} /* edge to edge: 
 @media(prefers-reduced-motion:no-preference){
 html.enter :is(.top,.tick,#greet,#greet2,#rnowbox,#t1,#t2,#zp){animation:rise 520ms var(--ease-out) both}
 html.enter .tick{animation-delay:60ms}html.enter #greet{animation-delay:120ms}html.enter #greet2{animation-delay:180ms}html.enter :is(#rnowbox,#t1,#t2,#zp){animation-delay:240ms;animation-name:rise-s}
-@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(4px)}}@keyframes rise-s{from{opacity:0;transform:translateY(14px)}}}
+/* from 1% opacity, not 0: looks the same, but browsers count text at opacity 0 as not drawn, which held the first-screen
+   paint (LCP) back ~0.7 s while the headline faded in */
+@keyframes rise{from{opacity:.01;transform:translateY(14px);filter:blur(4px)}}@keyframes rise-s{from{opacity:.01;transform:translateY(14px)}}}
 /* reduce motion: nothing moves or slides, scrolling jumps; the ticker becomes a still row you can swipe */
 html[data-motion="reduce"],html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-motion="reduce"] *::after{animation:none!important;transition-duration:0s!important;scroll-behavior:auto!important}
 html[data-motion="reduce"] .tick{overflow-x:auto;scrollbar-width:none}
