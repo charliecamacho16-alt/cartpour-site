@@ -3,10 +3,15 @@
   --hot: linear-gradient(120deg, #d6168f, #7c3aed 55%, #0e7490); --zp: linear-gradient(120deg, #4d7c0f, #0f766e 55%, #b45309); } /* 700-weight stops: the brighter ones fell to 2.7:1 on the light card */
 @media (prefers-color-scheme: dark) { :root { --ink: #efe9fb; --muted: #b3a9c9; --ground: #0a0618; --card: rgba(255,255,255,.06); --edge: rgba(255,255,255,.14); --rule: rgba(255,255,255,.1); --link: #c4b5fd;
   --zp: linear-gradient(120deg, #65a30d, #0d9488 55%, #d97706); } }
+/* the app's own type (Bricolage Grotesque headings, Figtree text; SIL Open Font License, Latin subsets), so site and app read as one brand */
+@font-face { font-family: 'Bricolage Grotesque'; font-weight: 500 800; font-display: swap; src: url(/fonts/bricolage.woff2) format('woff2'); }
+@font-face { font-family: 'Figtree'; font-weight: 400 700; font-display: swap; src: url(/fonts/figtree.woff2) format('woff2'); }
+:root { --sans: 'Figtree', system-ui, -apple-system, "Segoe UI", sans-serif; --display: 'Bricolage Grotesque', system-ui, -apple-system, "Segoe UI", sans-serif; }
+h1, h2, h3, .brand, .word, .scr .hl, #story .hl, #story .rc .t { font-family: var(--display); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; color: var(--ink); background: var(--ground); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { margin: 0; color: var(--ink); background: var(--ground); font: 17px/1.6 var(--sans); }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(70% 50% at 0 0, rgba(255,79,200,.26), transparent 70%), radial-gradient(60% 50% at 100% 10%, rgba(34,211,238,.22), transparent 70%), radial-gradient(70% 60% at 50% 100%, rgba(139,92,246,.2), transparent 70%); }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
@@ -47,7 +52,7 @@ h1 { font-size: clamp(38px, 7vw, 64px); line-height: 1.04; letter-spacing: -.025
 .phone { position: relative; width: min(320px, 80vw); margin: 0 auto; aspect-ratio: 9 / 18.5; border-radius: 48px; padding: 11px; background: linear-gradient(160deg, #2a2140, #0b0718 60%);
   box-shadow: 0 0 0 1px rgba(255,255,255,.14), inset 0 1px 0 rgba(255,255,255,.18), 0 30px 70px rgba(76,29,149,.35); }
 .phone::before { content: ""; position: absolute; top: 21px; left: 50%; width: 84px; height: 22px; margin-left: -42px; border-radius: 99px; background: #0b0718; z-index: 2; }
-.scr { height: 100%; border-radius: 38px; overflow: hidden; padding: 52px 16px 16px; color: #1d1530; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+.scr { height: 100%; border-radius: 38px; overflow: hidden; padding: 52px 16px 16px; color: #1d1530; font: 15px/1.4 var(--sans);
   background: radial-gradient(90% 50% at 0 0, #ffd3f3, transparent 70%), radial-gradient(80% 50% at 100% 0, #c6f1ff, transparent 70%), radial-gradient(90% 60% at 50% 100%, #e2d3ff, transparent 70%), #f6f1ff; }
 .scr .bar { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; margin-bottom: 14px; }
 .scr .bar img { width: 22px; height: 22px; }
@@ -88,7 +93,7 @@ h2 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.1; letter-spacing: -.02
 #story .words { position: relative; min-height: 220px; } /* the steps overlap here: as tall as the longest one (4 lines with heading) */
 #story .sw { position: absolute; inset: 0 auto auto 0; opacity: 0; transform: translateY(16px); transition: opacity 300ms, transform 360ms cubic-bezier(.23,1,.32,1); }
 #story .sw.on { opacity: 1; transform: none; }
-#story .sw small { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #fff; background: var(--hot); font: 700 14px system-ui, sans-serif; margin-bottom: 10px; }
+#story .sw small { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #fff; background: var(--hot); font: 700 14px var(--sans); margin-bottom: 10px; }
 #story .sw h3 { font-size: clamp(26px, 3.6vw, 38px); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 8px; }
 #story .sw p { color: var(--muted); margin: 0; max-width: 40ch; }
 @media (max-width: 759px) { #story .words { min-height: 190px; } #story .sw h3 { font-size: 24px; } #story .sw p { font-size: 15px; } }
@@ -97,7 +102,7 @@ h2 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.1; letter-spacing: -.02
 /* phones: the mockup also shrinks with the screen height (header, padding, rail and the step text take about 330px), so short phones fit */
 @media (max-width: 759px) { #story .sphone { width: min(230px, 58vw, calc((100svh - 330px) * 9 / 18.5)); } }
 #story .sphone::before { content: ""; position: absolute; top: 21px; left: 50%; width: 84px; height: 22px; margin-left: -42px; border-radius: 99px; background: #0b0718; z-index: 3; }
-#story .sscr { position: relative; height: 100%; border-radius: 38px; overflow: hidden; color: #1d1530; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+#story .sscr { position: relative; height: 100%; border-radius: 38px; overflow: hidden; color: #1d1530; font: 15px/1.4 var(--sans);
   background: radial-gradient(90% 50% at 0 0, #ffd3f3, transparent 70%), radial-gradient(80% 50% at 100% 0, #c6f1ff, transparent 70%), radial-gradient(90% 60% at 50% 100%, #e2d3ff, transparent 70%), #f6f1ff; }
 #story .view { position: absolute; inset: 0; padding: 52px 16px 16px; opacity: 0; transform: translateX(14px); transition: opacity 320ms, transform 420ms cubic-bezier(.23,1,.32,1); }
 #story .view.on { opacity: 1; transform: none; }
@@ -122,12 +127,16 @@ h2 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.1; letter-spacing: -.02
 #story .rc li.on { opacity: 1; transform: none; }
 #story .rc .h { font-size: 12px; font-weight: 700; color: #6d28d9; margin: 0 0 4px; }
 @media (prefers-reduced-motion: reduce) { #story .sw, #story .view, #story .row, #story .rc li, #story .chip { transition: none; } }
+/* features: the two that set CartPour apart lead as big cards, the rest is a plain list */
 .grid { display: grid; gap: 14px; }
-@media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-.card { padding: 22px; border-radius: 20px; background: var(--card); border: 1px solid var(--edge); }
-.card b { display: block; font-size: 17px; margin-bottom: 4px; }
-.card span { color: var(--muted); font-size: 15px; }
+@media (min-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+.card { padding: 28px; border-radius: 28px; background: var(--card); border: 1px solid var(--edge); }
+.card b { display: block; font: 700 clamp(24px, 3vw, 30px)/1.1 var(--display); letter-spacing: -.02em; margin-bottom: 10px; }
+.card span { color: var(--muted); }
+.also { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 0 40px; }
+@media (min-width: 700px) { .also { grid-template-columns: repeat(2, 1fr); } }
+.also li { padding: 14px 0; border-top: 1px solid var(--rule); color: var(--muted); font-size: 16px; }
+.also b { color: var(--ink); }
 .zp { display: grid; gap: 32px; align-items: center; padding: 32px; border-radius: 28px; background: color-mix(in srgb, #0d9488 9%, var(--card)); border: 1px solid var(--edge); }
 @media (min-width: 760px) { .zp { grid-template-columns: 1fr 260px; } }
 /* gradient text paints only inside the line box: room below so g, y and p keep their tails */
@@ -141,13 +150,14 @@ summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; color: var(--link); font-size: 22px; line-height: 1; transition: transform 200ms cubic-bezier(.23,1,.32,1); }
 details[open] summary::after { transform: rotate(45deg); }
 details p { color: var(--muted); margin: 10px 0 0; max-width: 70ch; }
-.end { text-align: center; padding: 64px 0; border-top: 1px solid var(--rule); }
-.end .ctas { justify-content: center; }
-footer { border-top: 1px solid var(--rule); padding: 24px 0 40px; color: var(--muted); font-size: 15px; }
+footer .fcta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; max-width: 1080px; margin: 0 auto 24px; padding: 32px 16px; border-bottom: 1px solid var(--rule); }
+footer .fcta p { margin: 0; font: 700 clamp(22px, 3vw, 28px)/1.15 var(--display); letter-spacing: -.02em; color: var(--ink); }
+footer .fcta p span { display: block; font: 400 16px/1.5 var(--sans); letter-spacing: 0; color: var(--muted); }
+footer { border-top: 1px solid var(--rule); padding: 0 0 40px; color: var(--muted); font-size: 15px; }
 footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; }
 footer .wrap a { display: inline-flex; align-items: center; min-height: 44px; } /* 44px tap targets; the row gap went into them */
 /* footer wordmark: outlined letters fill with the gradient on hover (CSS), a finger slide or once on arrival (js/hero.js) */
-.word { display: flex; justify-content: center; margin: 0 0 24px; font: 900 clamp(52px, 15vw, 190px)/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: -.01em; user-select: none; touch-action: pan-y; }
+.word { display: flex; justify-content: center; margin: 0 0 24px; font: 800 clamp(52px, 15vw, 190px)/1 var(--display); letter-spacing: -.01em; user-select: none; touch-action: pan-y; }
 .word span { position: relative; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--ink) 30%, transparent); background: var(--hot); -webkit-background-clip: text; background-clip: text;
   background-size: 0% 100%; background-repeat: no-repeat; transition: background-size 380ms cubic-bezier(.23,1,.32,1), transform 260ms cubic-bezier(.23,1,.32,1), -webkit-text-stroke-color 260ms; }
 .word span.on { background-size: 100% 100%; -webkit-text-stroke-color: transparent; transform: translateY(-.06em); }

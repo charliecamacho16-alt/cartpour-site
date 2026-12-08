@@ -74,7 +74,7 @@ a.jump,a.jump:hover{text-decoration:none}
 .side{background:var(--surface);border-radius:var(--radius-card);padding:var(--pad)}
 .side h2{font-size:18px;font-weight:600;margin:0 0 4px}
 .side .hint{margin:0 0 14px;font-size:14px;color:var(--muted)}
-#q,#rq,#fq,#zq{width:100%;font:inherit;font-size:16px;min-height:44px;padding:10px 18px;border:1px solid var(--control);border-radius:999px;background:var(--raised);color:var(--text);-webkit-appearance:none;appearance:none}
+#q,#rq,#fq,#zq{width:100%;font:inherit;font-size:16px;min-height:44px;padding:10px 16px;border:1px solid var(--control);border-radius:14px;background:var(--raised);color:var(--text);-webkit-appearance:none;appearance:none}
 #q::placeholder,#rq::placeholder,#fq::placeholder,#zq::placeholder{color:var(--muted)}
 #q:focus,#rq:focus,#fq:focus,#zq:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
 #msg{margin:8px 0 0;font-size:14px;color:var(--pill-negative-ink)}#msg:empty{display:none}
@@ -354,7 +354,7 @@ button.p.m::after{content:"+";margin-left:6px;font-weight:600}
 .toast.undo .ti{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:999px;background:rgba(255,255,255,.18)}
 .toast.undo .ti svg{width:18px;height:18px}
 .toast.go.undo .ti,.toast.go.undo .tbar{display:none} /* the first-bottle note: small, light and quiet; no undo arrow or countdown */
-.toast.go.undo{width:fit-content;margin:0;border-radius:999px;padding:6px 6px 6px 16px;gap:10px;font-size:14px;font-weight:500;color:var(--text);background:var(--raised);border:1px solid var(--border);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 6px 18px rgba(91,33,182,.14)}
+.toast.go.undo{width:fit-content;margin:0;border-radius:18px;padding:6px 6px 6px 16px;gap:10px;font-size:14px;font-weight:500;color:var(--text);background:var(--raised);border:1px solid var(--border);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 6px 18px rgba(91,33,182,.14)}
 .toast.go.undo #tundo{min-height:36px;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#fff;background:var(--hot);border:0;box-shadow:none}
 .toast.undo #tundo{min-height:40px;padding:8px 18px;border:0;background:#fff;color:#4c1d95;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .toast.undo .tbar{display:block;position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.85);transform-origin:left;animation:tbar var(--d,6s) linear forwards}
