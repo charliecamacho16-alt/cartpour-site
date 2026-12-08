@@ -26,8 +26,9 @@ const L = ES ? {
 };
 
 // Smooth scrolling (GSAP ScrollSmoother, self-hosted in js/gsap/), with the data-speed / data-lag parallax in the HTML.
-// Created before any ScrollTrigger, as GSAP requires. Off under reduced motion (or if GSAP fails to load): the page
-// then scrolls natively, the story pins with CSS sticky, and in-page links jump as usual.
+// Created before any ScrollTrigger, as GSAP requires. GSAP is there only with a mouse or trackpad (js/lang.js writes its
+// script tags); on phones, under reduced motion, or if it fails to load, the page scrolls natively, the story pins with
+// CSS sticky, and in-page links jump as usual.
 const SM = window.ScrollSmoother && !matchMedia('(prefers-reduced-motion: reduce)').matches
   ? (gsap.registerPlugin(ScrollTrigger, ScrollSmoother), ScrollSmoother.create({ smooth: 1.2, smoothTouch: 0.1, effects: true, normalizeScroll: true }))
   : null;
