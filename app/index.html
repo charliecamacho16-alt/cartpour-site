@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qtUPiipHKGDt06RIxhRm3e8Ipj2eRy7ERCe4EEKDyXI=' 'sha256-pf7tWOrsE9b2tkrGNE1FEjE5xIRVj3W/zCRET+RrMQk=' 'sha256-92lzDv0ckTbQpsw28oyxPnc/07UnkhSS7nHuO0DyXNU=' 'sha256-WeN42/kYm3Va9pCxFf3vJvSviToBY8iVWFqvnRQ+ZJQ=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cart-pour.goatcounter.com; connect-src 'self' https://cart-pour.goatcounter.com; font-src 'self' data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qtUPiipHKGDt06RIxhRm3e8Ipj2eRy7ERCe4EEKDyXI=' 'sha256-pf7tWOrsE9b2tkrGNE1FEjE5xIRVj3W/zCRET+RrMQk=' 'sha256-92lzDv0ckTbQpsw28oyxPnc/07UnkhSS7nHuO0DyXNU=' 'sha256-NVvCAm6OipMX3fvjjJ6ou2k4v4JTCl6zlQtJqu+npBI=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cart-pour.goatcounter.com; connect-src 'self' https://cart-pour.goatcounter.com; font-src 'self' data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CartPour</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff4fc8'/%3E%3Cstop offset='.5' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='14' cy='14' r='14' fill='url(%23g)'/%3E%3Cpath d='M7.5 8.5h13L14 15.5z' fill='white'/%3E%3Cpath d='M14 15.5v5.5M10.5 21h7' stroke='white' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
@@ -1724,13 +1724,17 @@ const has=k=>U.has(k);
 const alt=t=>t.split('/'),gname=t=>alt(t).join(' or '),gok=t=>alt(t).some(a=>sel.has(a));
 // Amounts: servings scale the numbers, and the unit switch shows oz or ml (1 oz = 30 ml, as the recipes use). Steps keep their text.
 let SERV=1,UNIT='oz';try{if(localStorage.getItem('barUnit')==='ml')UNIT='ml'}catch(e){}
-const FR={'½':.5,'¼':.25,'¾':.75,'⅓':1/3,'⅔':2/3,'⅛':.125},N='(\\d+(?:\\.\\d+)?(?:\\s?[½¼¾⅓⅔⅛])?|\\d+\\/\\d+|[½¼¾⅓⅔⅛])';
-const PAIR=new RegExp(N+'\\s*(?:fl\\.?\\s?)?oz\\.?\\s*\\(\\s*'+N+'\\s*ml\\s*\\)','gi'),OZ=new RegExp(N+'(\\s*)(?:fl\\.?\\s?)?oz\\b\\.?','gi'),ML=new RegExp(N+'(\\s*)ml\\b','gi');
-const SCALE=new RegExp(N+'(\\s*)((?:fl\\.?\\s?)?(?:oz|ml|cl|tsp|tbsp|dash(?:es)?|parts?|cups?|drops?|cubes?|eggs?|slices?|wedges?|sprigs?|bar ?spoons?|barspoons?|golpes?|partes?|tazas?|gotas?|cubos?|huevos?|rodajas?|cuñas?|ramitas?|cdtas?|cdas?|cucharadas?|cucharaditas?|bolas?))\\b','gi');
+// ⅙ ⅚ ⅜ come last so fmt() still prefers the common fractions; ".75" (no leading 0) is a number too, not 75
+const FR={'½':.5,'¼':.25,'¾':.75,'⅓':1/3,'⅔':2/3,'⅛':.125,'⅙':1/6,'⅚':5/6,'⅜':.375},N='(\\d+(?:\\.\\d+)?(?:\\s?[½¼¾⅓⅔⅛⅙⅚⅜])?|\\d+\\/\\d+|\\.\\d+|[½¼¾⅓⅔⅛⅙⅚⅜])';
+// RG: the first half of a range ("3 to 4 oz", "1-2 tbsp", "3 a 4 partes"), converted and scaled with the second
+const RG='(?:'+N+'(\\s*[-–]\\s*|\\s+(?:to|or|a|o)\\s+))?';
+const PAIR=new RegExp(N+'\\s*(?:fl\\.?\\s?)?oz\\.?\\s*\\(\\s*'+N+'\\s*ml\\s*\\)','gi'),OZ=new RegExp(RG+N+'(\\s*)(?:fl\\.?\\s?)?oz\\b\\.?','gi'),ML=new RegExp(RG+N+'(\\s*)ml\\b','gi');
+const SCALE=new RegExp(RG+N+'(\\s*)((?:fl\\.?\\s?)?(?:oz|ml|cl|tsp|tbsp|dash(?:es)?|parts?|cups?|drops?|cubes?|eggs?|slices?|wedges?|sprigs?|bar ?spoons?|barspoons?|bottles?|golpes?|partes?|tazas?|gotas?|cubos?|huevos?|rodajas?|cuñas?|ramitas?|cdtas?|cdas?|cucharadas?|cucharaditas?|bolas?|botellas?))\\b','gi');
 const val=x=>{x=x.replace(/\s/g,'');if(x.includes('/')){const[a,b]=x.split('/');return a/b}const q=FR[x.slice(-1)];return q!=null?(+x.slice(0,-1)||0)+q:+x};
 const fmt=v=>{const w=Math.floor(v+1e-9),r=v-w,q=Object.entries(FR).find(([,y])=>Math.abs(y-r)<.02);return r<.02?String(w):q?(w||'')+q[0]:String(Math.round(v*10)/10)};
-const amt=t=>{const s=UNIT==='ml'?t.replace(PAIR,(m,a,b)=>b+' ml').replace(OZ,(m,a,sp)=>Math.round(val(a)*30)+(sp||' ')+'ml'):t.replace(PAIR,(m,a)=>a+' oz').replace(ML,(m,a,sp)=>fmt(val(a)/30)+(sp||' ')+'oz');
- return SERV===1?s:s.replace(SCALE,(m,a,sp,u)=>{const v=val(a)*SERV;if(v>1&&/^(dash|part|cup|drop|cube|egg|slice|wedge|sprig|bar ?spoon|barspoon|golpe|parte|taza|gota|cubo|huevo|rodaja|cuña|ramita|cdta|cda|cucharada|cucharadita|bola)$/i.test(u))u+=/dash$/i.test(u)?'es':'s';return fmt(v)+(sp||' ')+u})};
+const amt=t=>{const ml=x=>Math.round(val(x)*30),oz=x=>fmt(val(x)/30);
+ const s=UNIT==='ml'?t.replace(PAIR,(m,a,b)=>b+' ml').replace(OZ,(m,r,w,a,sp)=>(r?ml(r)+w:'')+ml(a)+(sp||' ')+'ml'):t.replace(PAIR,(m,a)=>a+' oz').replace(ML,(m,r,w,a,sp)=>(r?oz(r)+w:'')+oz(a)+(sp||' ')+'oz');
+ return SERV===1?s:s.replace(SCALE,(m,r,w,a,sp,u)=>{const v=val(a)*SERV;if(v>1&&/^(dash|part|cup|drop|cube|egg|slice|wedge|sprig|bar ?spoon|barspoon|bottle|golpe|parte|taza|gota|cubo|huevo|rodaja|cuña|ramita|cdta|cda|cucharada|cucharadita|bola|botella)$/i.test(u))u+=/dash$/i.test(u)?'es':'s';return (r?fmt(val(r)*SERV)+w:'')+fmt(v)+(sp||' ')+u})};
 const segs=()=>`<div class="rts"><div class="seg" role="group" aria-label="Servings">${[1,2,4].map(n=>`<button class="segb" data-sv="${n}" aria-pressed="${SERV===n}" aria-label="${n} serving${n>1?'s':''}">×${n}</button>`).join('')}</div><div class="seg" role="group" aria-label="Units">${['oz','ml'].map(u=>`<button class="segb" data-u="${u}" aria-pressed="${UNIT===u}">${u}</button>`).join('')}</div></div>`;
 // a switch updates every open card in place, so open recipes stay open
 const amts=()=>{document.querySelectorAll('.amt').forEach(e=>e.textContent=amt(e.dataset.t));document.querySelectorAll('[data-sv]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sv===SERV));document.querySelectorAll('[data-u]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===UNIT))};
