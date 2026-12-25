@@ -1,9 +1,3 @@
-// How it works story: the counts for its six bottles, read from the CartPour app (November 2026). If the recipe book changes,
-// re-read them in the app: set the shelf to these bottles in this order and copy "You can pour N" and the
-// "N more drinks are one bottle away" count.
-const STEPS = [ // bottle, ready, one bottle away
-  ['vodka', 0, 12], ['club soda', 1, 19], ['lime juice', 3, 22], ['tequila', 5, 35], ['triple sec', 7, 48], ['orange juice', 10, 58],
-];
 // The words around the numbers, in the page's language (the Spanish ones are the app's own, read from it in Spanish).
 const ES = document.documentElement.lang.startsWith('es');
 const L = ES ? {
@@ -44,28 +38,30 @@ if (SM) {
   wrap.addEventListener('scroll', () => { const y = wrap.scrollTop; if (!y) return; wrap.scrollTop = 0; SM.scrollTo(SM.scrollTop() + y, false); });
 }
 // Hero: the bar cart. A tap on a bottle selects it, the glasses whose drinks can be made fill, and the shelf between them counts.
+// The page shows no brand's drink and no drink twice: the brands' own recipes and the same drink with another spirit (Vodka
+// Gimlet, Kamikaze, Batanga) are left out of the glasses and of both counts, so for the same bottles the app says more than this page.
 // MAKES: for each glass, the bottles its drink needs (bit 0 = the first bottle on the shelf). NEAR: every other drink that needs
 // exactly one bottle that isn't on this cart, as [cart bottles it needs, how many such drinks]. Both were read from the app's
 // recipe book (December 2026); _tests/cart.py compares all 1,024 possible carts with the app, so run it when recipes change.
-const MAKES = [13,536,108,896,522,525,44,800,96,292,262,40];
-const NEAR = [[1,3],[2,5],[4,2],[6,1],[9,8],[12,1],[13,5],[16,2],[24,4],[28,2],[32,10],[34,1],[36,1],[40,2],[48,1],[65,1],[68,1],[72,1],[77,1],[96,4],[104,2],[108,1],[118,1],[128,7],[192,1],[258,1],[260,2],[262,3],[272,1],[276,1],[288,2],[384,3],[388,1],[512,1],[513,1],[514,1],[520,1],[521,1],[522,2],[524,1],[525,2],[528,2],[536,3],[540,2],[544,1],[552,1],[640,1],[644,1],[768,1],[769,1],[770,6],[774,1],[788,1],[800,2],[823,1],[896,1]];
-const PLAY = [[0, 950], [2, 330], [3, 330], [5, 620], [6, 620], [8, 620]]; // the cart's own demo: bottle, pause before it in ms
+const MAKES = [13,88,536,896,292,522,262,887];
+const NEAR = [[1,1],[2,4],[4,1],[6,1],[9,2],[13,1],[16,2],[24,2],[28,2],[32,7],[34,1],[36,1],[40,2],[44,1],[48,1],[64,3],[128,7],[258,1],[260,2],[262,3],[272,1],[276,1],[288,1],[384,2],[388,1],[512,1],[514,1],[522,1],[525,1],[528,1],[536,2],[540,2],[544,1],[640,1],[644,1],[770,6],[774,1],[788,1],[800,1]];
+const PLAY = [[0, 950], [2, 330], [3, 330], [1, 560], [8, 330], [9, 560], [4, 560], [7, 560]]; // the cart's own demo: bottle, pause before it in ms
+const missing = (m, s) => { let k = 0; for (let x = m & ~s; x; x &= x - 1) k++; return k; };
+// the bottles in s: how many drinks are ready, and how many more are one bottle away
+const tally = s => MAKES.reduce(([r, a], m) => { const k = missing(m, s); return [r + !k, a + (k === 1)]; }, [0, NEAR.reduce((t, [m, k]) => t + (m & ~s ? 0 : k), 0)]);
 (() => {
   const cart = document.getElementById('cart');
   if (!cart) return;
   const btls = [...cart.querySelectorAll('.btl')], glasses = [...cart.querySelectorAll('.gls li')];
   const n = cart.querySelector('.n'), a = cart.querySelector('.a');
-  const missing = (m, s) => { let k = 0; for (let x = m & ~s; x; x &= x - 1) k++; return k; };
   let s = btls.reduce((x, b, i) => x | (b.getAttribute('aria-pressed') === 'true') << i, 0), timer = 0;
   const show = next => {
     btls.forEach((b, i) => { const on = next >> i & 1; b.setAttribute('aria-pressed', !!on); b.classList.toggle('new', !!(on && !(s >> i & 1))); });
-    let ready = 0, away = NEAR.reduce((t, [m, k]) => t + (m & ~next ? 0 : k), 0);
     glasses.forEach((li, i) => {
-      const k = missing(MAKES[i], next), was = li.classList.contains('on');
-      if (!k) ready++; else if (k === 1) away++;
-      li.classList.toggle('on', !k); li.classList.toggle('new', !k && !was);
+      const on = !missing(MAKES[i], next), was = li.classList.contains('on');
+      li.classList.toggle('on', on); li.classList.toggle('new', on && !was);
     });
-    s = next; count(n, a, next, ready, away);
+    s = next; count(n, a, next, ...tally(next));
   };
   cart.addEventListener('click', e => {
     const i = btls.indexOf(e.target.closest('.btl'));
@@ -86,13 +82,13 @@ const PLAY = [[0, 950], [2, 330], [3, 330], [5, 620], [6, 620], [8, 620]]; // th
 })();
 
 // How it works story: the section pins below the header while you scroll through it, and the scroll plays the phone.
-// Step 1 selects the six bottles (with the counts above), step 2 slides in the drinks, step 3 reveals the Margarita recipe.
+// Step 1 selects the cart demo's bottles (PLAY, with the same counts), step 2 slides in the drinks, step 3 reveals the Margarita recipe.
 // The drinks and recipe are written in the HTML; this only shows them. Scrolling back plays it backwards.
 (() => {
   const story = document.getElementById('story');
   if (!story) return;
   const q = s => [...story.querySelectorAll(s)], views = q('.view'), words = q('.sw'), fills = q('.rail b');
-  const chips = q('.chips .chip'), rows = q('.row'), lis = q('.rc li'), hl = story.querySelector('.hl'), sub = story.querySelector('.sub');
+  const chips = q('.chips .chip'), rows = q('.row, .row ~ .lab'), lis = q('.rc li'), hl = story.querySelector('.hl'), sub = story.querySelector('.sub');
   const HEAD = 64; // the sticky header's height: the stage pins just below it
   let shown = 0, raf = 0, last = -1;
   const render = () => {
@@ -102,10 +98,9 @@ const PLAY = [[0, 950], [2, 330], [3, 330], [5, 620], [6, 620], [8, 620]]; // th
     fills.forEach((f, i) => f.style.transform = `scaleX(${Math.min(1, Math.max(0, p * 3 - i))})`);
     if (step !== shown) { shown = step; views.forEach((v, i) => v.classList.toggle('on', i === step)); words.forEach((w, i) => w.classList.toggle('on', i === step)); }
     if (step === 0) {
-      const k = Math.round(t * STEPS.length);
+      const k = Math.round(t * PLAY.length);
       if (k !== last) { last = k; chips.forEach((c, i) => c.classList.toggle('on', i < k));
-        const [, ready, away] = k ? STEPS[k - 1] : ['', 0, 0];
-        count(hl, sub, k, ready, away); }
+        count(hl, sub, k, ...tally(PLAY.slice(0, k).reduce((x, [i]) => x | 1 << i, 0))); }
     } else last = -1;
     if (step === 1) rows.forEach((x, i) => x.classList.toggle('on', i < Math.ceil(t * rows.length)));
     if (step === 2) lis.forEach((x, i) => x.classList.toggle('on', i < Math.ceil(t * lis.length)));

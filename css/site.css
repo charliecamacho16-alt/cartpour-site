@@ -56,7 +56,7 @@ h1 { font-size: clamp(40px, 12vw, 60px); line-height: .98; letter-spacing: -.035
 .cart { --bh: 66px; --th: 32px; --gh: 58px; --nh: 48px; --in: 13px; --post: 8px; --turn: 26px; --under: rgba(76,29,149,.14); --t1: #b3a1f4; --t2: #fff; --t3: #d3c8fd; --pill: linear-gradient(180deg, #fff, #f0e8ff); --rim: #cdbcff;
   position: relative; margin-top: 18px; padding: calc(var(--post) + 8px) var(--in) 0; }
 @media (prefers-color-scheme: dark) { .cart { --under: rgba(0,0,0,.34); --t1: #4a3a94; --t2: #cfc2ff; --t3: #6b59bd; --pill: linear-gradient(180deg, #2f2457, #221941); --rim: #6a59b0; } }
-@media (min-width: 700px) { .cart { --bh: clamp(74px, 14.2vh, 126px); --th: 34px; --gh: clamp(58px, 10.4vh, 92px); --in: 20px; --post: 10px; --turn: 36px; } }
+@media (min-width: 700px) { .cart { --bh: clamp(74px, 14.2vh, 126px); --th: 34px; --gh: clamp(58px, min(10.4vh, 8.4vw), 92px); --in: 20px; --post: 10px; --turn: 36px; } }
 @media (min-width: 1180px) { .cart { --th: 30px; --in: 24px; --post: 12px; --turn: 48px; margin: clamp(14px, 3vh, 28px) 46px 0 0; } }
 :root { --ink2: #3b2a8a; --glass: rgba(255,255,255,.5); --lip: #fff; --s1: #fff; --s2: #ece3ff; }
 @media (prefers-color-scheme: dark) { :root { --ink2: #cbbcff; --glass: rgba(255,255,255,.1); --lip: #9d8ce0; --s1: #3a2c69; --s2: #251b4b; } }
@@ -114,18 +114,17 @@ h1 { font-size: clamp(40px, 12vw, 60px); line-height: .98; letter-spacing: -.035
 /* glasses: each row stands on a shelf whose front edge carries the names. The shelves are one repeating background */
 .gls { --row: calc(var(--gap) + var(--gh) + var(--nh)); --gap: 16px; list-style: none; margin: 0 calc(var(--post) - var(--in)); padding: 0 calc(var(--in) - var(--post)); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: var(--row);
   background: linear-gradient(transparent calc(var(--row) - var(--nh)), var(--lip) 0, var(--lip) calc(var(--row) - var(--nh) + 2px), var(--s1) 0, var(--s2)) 0 0 / 100% var(--row); }
-@media (min-width: 700px) { .gls { grid-template-columns: repeat(6, minmax(0, 1fr)); --gap: 20px; } }
-@media (max-width: 359px) { .gls { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1180px) { .gls { grid-template-columns: repeat(12, minmax(0, 1fr)); --gap: clamp(16px, 3.2vh, 30px); } }
+@media (min-width: 700px) { .gls { grid-template-columns: repeat(8, minmax(0, 1fr)); --gap: 20px; } }
+@media (min-width: 1180px) { .gls { --gap: clamp(16px, 3.2vh, 30px); } }
 .gls li { position: relative; }
-.gls a { display: grid; grid-template-rows: var(--gh) var(--nh); justify-content: center; justify-items: center; padding-top: var(--gap); height: 100%; color: var(--muted); text-decoration: none; font: 600 clamp(11px, 3.1vw, 13px)/1.12 var(--sans); }
+.gls a { display: grid; grid-template: var(--gh) var(--nh) / minmax(0, 1fr); justify-items: center; padding-top: var(--gap); height: 100%; color: var(--muted); text-decoration: none; font: 600 clamp(11px, 3.1vw, 13px)/1.12 var(--sans); }
 .gls svg { position: relative; height: 100%; width: auto; opacity: .5; transition: opacity 200ms; }
 .gls span { display: grid; place-items: center; text-align: center; text-wrap: balance; padding: 2px 3px 0; }
 .gls .on a { color: var(--ink); }
 .gls small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* a full glass, in words for screen readers */
 .gls li:not(.on) small { display: none; }
 .gls .on svg { opacity: 1; }
-@media (min-width: 700px) { .gls span { width: 106px; padding: 2px 0 0; } } /* a long name takes two lines, whatever the window's height */
+@media (min-width: 700px) { .gls span { max-width: 106px; padding: 2px 0 0; } } /* a long name takes two lines, whatever the window's height */
 @media (hover: hover) and (pointer: fine) { .gls a:hover { color: var(--link); } }
 /* a drink that has just become possible is poured: a stream falls from the shelf above, then the glass fills */
 .gls li::before { content: ""; position: absolute; top: 0; left: 50%; width: 4px; margin-left: -2px; height: calc(var(--gap) + var(--gh) * .45); border-radius: 0 0 4px 4px; background: var(--c); transform: scaleY(0); }
@@ -199,7 +198,8 @@ h2 { font-size: clamp(32px, 4.8vw, 60px); line-height: 1.02; letter-spacing: -.0
 #story .chip.on { color: #fff; border-color: transparent; background: var(--hot); }
 #story .row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin-bottom: 7px; border-radius: 14px; background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(255,255,255,.45)); border: 1px solid #fff;
   box-shadow: 0 6px 16px rgba(91,33,182,.1); font-weight: 650; font-size: 14px; opacity: 0; transform: translateY(10px); transition: opacity 260ms, transform 320ms cubic-bezier(.23,1,.32,1); }
-#story .row.on { opacity: 1; transform: none; }
+#story .row ~ .lab { margin-top: 14px; opacity: 0; transition: opacity 260ms; }
+#story .row.on, #story .row ~ .lab.on { opacity: 1; transform: none; }
 #story .row::before { content: ""; width: 24px; height: 24px; border-radius: 7px; flex: none; background: var(--gi) center / 17px no-repeat, var(--hot); }
 #story .rc .t { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; margin: 0 0 2px; }
 #story .rc .t::before { content: ""; width: 32px; height: 32px; border-radius: 10px; background: var(--gi) center / 23px no-repeat, var(--hot); }
@@ -208,13 +208,13 @@ h2 { font-size: clamp(32px, 4.8vw, 60px); line-height: 1.02; letter-spacing: -.0
 #story .rc li { opacity: 0; transform: translateX(-6px); transition: opacity 240ms, transform 300ms cubic-bezier(.23,1,.32,1); margin-bottom: 4px; }
 #story .rc li.on { opacity: 1; transform: none; }
 #story .rc .h { font-size: 12px; font-weight: 700; color: #6d28d9; margin: 0 0 4px; }
-@media (prefers-reduced-motion: reduce) { #story .sw, #story .view, #story .row, #story .rc li, #story .chip { transition: none; } }
+@media (prefers-reduced-motion: reduce) { #story .sw, #story .view, #story .row, #story .row ~ .lab, #story .rc li, #story .chip { transition: none; } }
 /* features: the two that set CartPour apart lead as big cards, the rest is a plain list */
 /* the app's own glass icons (white on the gradient, as on its cards) */
 .hb { --gi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h10l-1.2 18H8.2z M7.6 10h8.8'/%3E%3C/svg%3E"); }
-.sh { --gi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 7h9l-1.3 13H8.8z M8.2 12h7.6'/%3E%3C/svg%3E"); }
+.cp { --gi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16c0 4.4-3.6 7-8 7s-8-2.6-8-7z M12 12v8 M8 20h8'/%3E%3C/svg%3E"); }
 .mg { --gi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4h18c0 2.6-2.4 4-5 4.4-.3 2.2-1.8 3.6-4 3.6s-3.7-1.4-4-3.6C5.4 8 3 6.6 3 4z M12 12v8 M8 20h8'/%3E%3C/svg%3E"); }
-.rk { --gi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 5l1.3 15h10.4L18.5 5 M6.2 12.5c2 .8 3.9.8 5.8 0s3.8-.8 5.8 0 M9 9.2l2.6-.9.9 2.6-2.6.9z M12.8 7.4l2.4.4-.4 2.4-2.4-.4z'/%3E%3C/svg%3E"); }
+.mt { --gi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16l-8 9z M12 13v7 M8 20h8'/%3E%3C/svg%3E"); }
 .grid { display: grid; gap: 16px; }
 @media (min-width: 900px) { .grid { grid-template-columns: 1.9fr 1fr; } }
 .card { padding: clamp(24px, 2.6vw, 36px); border-radius: 28px; background: var(--card); border: 1px solid var(--edge); }
@@ -225,7 +225,7 @@ h2 { font-size: clamp(32px, 4.8vw, 60px); line-height: 1.02; letter-spacing: -.0
 .buy svg { height: var(--bh); width: auto; grid-row: span 3; justify-self: center; }
 .buy em { justify-self: start; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--link); color: var(--link); font: 600 14px/1.2 var(--sans); }
 .buy strong { font-size: 18px; margin-top: 6px; }
-.buy small { font-size: 14px; color: var(--muted); }
+.buy small { font-size: 14px; color: var(--muted); text-wrap: balance; }
 @media (min-width: 700px) { .buy { --bh: 116px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; background: linear-gradient(var(--lip) 2px, var(--s2) 2px) 0 var(--bh) / 100% 9px no-repeat; }
   .buy li { grid-template-columns: 1fr; } .buy svg { grid-row: auto; justify-self: start; margin-left: 14px; } .buy em { margin-top: 24px; } }
 .own { position: relative; display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
