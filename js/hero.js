@@ -102,6 +102,8 @@ const tally = s => MAKES.reduce(([r, a], m) => { const k = missing(m, s); return
       if (k !== last) { last = k; chips.forEach((c, i) => c.classList.toggle('on', i < k));
         count(hl, sub, k, ...tally(PLAY.slice(0, k).reduce((x, [i]) => x | 1 << i, 0))); }
     } else last = -1;
+    const v = views[step];
+    if (step) v.scrollTop = t * v.scrollHeight - v.clientHeight; // once the lines shown fill the phone, it scrolls, as in the app
     if (step === 1) rows.forEach((x, i) => x.classList.toggle('on', i < Math.ceil(t * rows.length)));
     if (step === 2) lis.forEach((x, i) => x.classList.toggle('on', i < Math.ceil(t * lis.length)));
   };
