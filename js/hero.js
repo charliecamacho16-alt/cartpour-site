@@ -1,28 +1,23 @@
-// Landing-page hero demo: taps six bottles one by one and shows what the app shows for that shelf.
-// Every number and drink name below was read from the CartPour app (November 2026). If the recipe book changes,
-// re-read them in the app: set the shelf to these bottles in this order and copy "You can pour N", the
-// "N more drinks are one bottle away" count and the Ready to mix list. The page's markup is the final frame,
-// so with reduced motion (or no script) the phone simply shows that. The How it works story below uses the same shelf.
-const STEPS = [ // bottle, ready, one bottle away, Ready to mix list
-  ['vodka', 0, 12, []],
-  ['club soda', 1, 19, ['Vodka Soda with Lime']],
-  ['lime juice', 3, 22, ['Vodka Gimlet', 'Vodka Soda', 'Vodka Soda with Lime']],
-  ['tequila', 5, 35, ['70 And Soda', 'Patrón Ranch Water', 'Vodka Gimlet', 'Vodka Soda', 'Vodka Soda with Lime']],
-  ['triple sec', 7, 48, ['70 And Soda', 'Kamikaze', 'Margarita', 'Patrón Ranch Water', 'Vodka Gimlet', 'Vodka Soda', 'Vodka Soda with Lime']],
-  ['orange juice', 10, 58, ['70 And Soda', 'Kamikaze', 'Margarita', 'Orange Crush', 'Patrón Ranch Water', 'Primavera Sunset', 'Screwdriver', 'Vodka Gimlet', 'Vodka Soda', 'Vodka Soda with Lime']],
+// How it works story: the counts for its six bottles, read from the CartPour app (November 2026). If the recipe book changes,
+// re-read them in the app: set the shelf to these bottles in this order and copy "You can pour N" and the
+// "N more drinks are one bottle away" count.
+const STEPS = [ // bottle, ready, one bottle away
+  ['vodka', 0, 12], ['club soda', 1, 19], ['lime juice', 3, 22], ['tequila', 5, 35], ['triple sec', 7, 48], ['orange juice', 10, 58],
 ];
-// The words around those numbers, in the page's language (the Spanish ones are the app's own, read from it in Spanish).
-// Drink names stay as the app shows them; the app keeps its English order in Spanish too.
+// The words around the numbers, in the page's language (the Spanish ones are the app's own, read from it in Spanish).
 const ES = document.documentElement.lang.startsWith('es');
 const L = ES ? {
   pour: 'Puedes servir ', one: ' bebida esta noche.', many: ' bebidas esta noche.', none: 'Aún no hay nada listo para servir.',
   ask: '¿Qué tienes en tu barra?', tap: 'Toca las botellas que tienes.', away: n => `${n} bebidas más están a una botella.`,
-  ready: 'Listas para preparar', nothing: 'Nada todavía', more: n => `+${n} más`,
-  name: { 'Screwdriver': 'Destornillador', 'Vodka Soda': 'Vodka con soda', 'Vodka Soda with Lime': 'Vodka con soda y limón' },
 } : {
   pour: 'You can pour ', one: ' drink tonight.', many: ' drinks tonight.', none: 'Nothing ready to pour yet.',
   ask: 'What’s on your shelf?', tap: 'Tap the bottles you own.', away: n => `${n} more are one bottle away.`,
-  ready: 'Ready to mix', nothing: 'Nothing yet', more: n => `+${n} more`, name: {},
+};
+// "You can pour N drinks tonight." and the line under it, as the app writes them; k = 0 means nothing is selected
+const count = (hl, sub, k, ready, away) => {
+  const b = document.createElement('b'); b.textContent = ready; b.className = 'pop';
+  hl.replaceChildren(...(ready ? [L.pour, b, ready === 1 ? L.one : L.many] : [k ? L.none : L.ask]));
+  sub.textContent = k ? L.away(away) : L.tap;
 };
 
 // Smooth scrolling (GSAP ScrollSmoother, self-hosted in js/gsap/), with the data-speed / data-lag parallax in the HTML.
@@ -48,45 +43,46 @@ if (SM) {
   const wrap = document.getElementById('smooth-wrapper');
   wrap.addEventListener('scroll', () => { const y = wrap.scrollTop; if (!y) return; wrap.scrollTop = 0; SM.scrollTo(SM.scrollTop() + y, false); });
 }
+// Hero: the bar cart. A tap on a bottle selects it, the glasses whose drinks can be made fill, and the shelf between them counts.
+// MAKES: for each glass, the bottles its drink needs (bit 0 = the first bottle on the shelf). NEAR: every other drink that needs
+// exactly one bottle that isn't on this cart, as [cart bottles it needs, how many such drinks]. Both were read from the app's
+// recipe book (December 2026); _tests/cart.py compares all 1,024 possible carts with the app, so run it when recipes change.
+const MAKES = [13,536,108,896,522,525,44,800,96,292,262,40];
+const NEAR = [[1,3],[2,5],[4,2],[6,1],[9,8],[12,1],[13,5],[16,2],[24,4],[28,2],[32,10],[34,1],[36,1],[40,2],[48,1],[65,1],[68,1],[72,1],[77,1],[96,4],[104,2],[108,1],[118,1],[128,7],[192,1],[258,1],[260,2],[262,3],[272,1],[276,1],[288,2],[384,3],[388,1],[512,1],[513,1],[514,1],[520,1],[521,1],[522,2],[524,1],[525,2],[528,2],[536,3],[540,2],[544,1],[552,1],[640,1],[644,1],[768,1],[769,1],[770,6],[774,1],[788,1],[800,2],[823,1],[896,1]];
+const PLAY = [[0, 950], [2, 330], [3, 330], [5, 620], [6, 620], [8, 620]]; // the cart's own demo: bottle, pause before it in ms
 (() => {
-  const $ = id => document.getElementById(id);
-  const demo = $('demo');
-  if (!demo || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const hl = $('dhl'), sub = $('dsub'), rh = $('drh'), rl = $('drl'), rm = $('drm');
-  const chips = [...$('dchips').children];
-
-  const show = k => { // k bottles selected
-    chips.forEach((c, i) => c.classList.toggle('on', i < k));
-    const [, ready, away, now] = k ? STEPS[k - 1] : ['', 0, 0, []];
-    const before = k > 1 ? STEPS[k - 2][3] : [];
-    hl.textContent = '';
-    if (ready) {
-      const b = document.createElement('b'); b.textContent = ready; b.className = 'pop';
-      hl.append(L.pour, b, ready === 1 ? L.one : L.many);
-    } else hl.textContent = k ? L.none : L.ask;
-    sub.textContent = k ? L.away(away) : L.tap;
-    // newest drinks first, four rows, then "+N more"
-    const order = [...now.filter(n => !before.includes(n)), ...now.filter(n => before.includes(n))];
-    rh.textContent = ready ? `${L.ready} · ${ready}` : L.ready;
-    rl.replaceChildren(...(order.length ? order.slice(0, 4) : [L.nothing]).map(n => {
-      const li = document.createElement('li'); li.textContent = L.name[n] || n;
-      if (!order.length) li.style.opacity = '.5'; else if (!before.includes(n)) li.className = 'new';
-      return li;
-    }));
-    rm.textContent = order.length > 4 ? L.more(order.length - 4) : '';
+  const cart = document.getElementById('cart');
+  if (!cart) return;
+  const btls = [...cart.querySelectorAll('.btl')], glasses = [...cart.querySelectorAll('.gls li')];
+  const n = cart.querySelector('.n'), a = cart.querySelector('.a');
+  const missing = (m, s) => { let k = 0; for (let x = m & ~s; x; x &= x - 1) k++; return k; };
+  let s = btls.reduce((x, b, i) => x | (b.getAttribute('aria-pressed') === 'true') << i, 0), timer = 0;
+  const show = next => {
+    btls.forEach((b, i) => { const on = next >> i & 1; b.setAttribute('aria-pressed', !!on); b.classList.toggle('new', !!(on && !(s >> i & 1))); });
+    let ready = 0, away = NEAR.reduce((t, [m, k]) => t + (m & ~next ? 0 : k), 0);
+    glasses.forEach((li, i) => {
+      const k = missing(MAKES[i], next), was = li.classList.contains('on');
+      if (!k) ready++; else if (k === 1) away++;
+      li.classList.toggle('on', !k); li.classList.toggle('new', !k && !was);
+    });
+    s = next; count(n, a, next, ready, away);
   };
-
-  let k = STEPS.length, timer = 0; // the markup starts on the final frame
-  const tick = () => {
-    if (k === STEPS.length) { k = 0; show(0); return; }
-    const c = chips[k]; c.classList.add('tap'); setTimeout(() => c.classList.remove('tap'), 160);
-    show(++k);
-  };
-  // play only while the phone is on screen; each time it comes back, start from an empty shelf
-  new IntersectionObserver(([e]) => {
-    clearInterval(timer);
-    if (e.isIntersecting) { k = 0; show(0); timer = setInterval(tick, 1300); }
-  }).observe(demo);
+  cart.addEventListener('click', e => {
+    const i = btls.indexOf(e.target.closest('.btl'));
+    if (i < 0) return;
+    clearTimeout(timer); n.parentNode.setAttribute('role', 'status'); // your own taps are read out, the demo's are not
+    show(s ^ 1 << i);
+  });
+  // the header's button stays quiet while the big one is on screen, and takes over once that has scrolled away
+  new IntersectionObserver(([e]) => document.querySelector('.top').classList.toggle('quiet', e.isIntersecting), { rootMargin: '-64px 0px 0px' }).observe(document.querySelector('.hero .ctas'));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // the markup is the demo's last frame
+  show(0);
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return;
+    o.disconnect(); cart.classList.add('live');
+    const step = k => { if (k < PLAY.length) timer = setTimeout(() => { show(s | 1 << PLAY[k][0]); step(k + 1); }, PLAY[k][1]); };
+    step(0);
+  }, { threshold: .1 }).observe(cart);
 })();
 
 // How it works story: the section pins below the header while you scroll through it, and the scroll plays the phone.
@@ -109,10 +105,7 @@ if (SM) {
       const k = Math.round(t * STEPS.length);
       if (k !== last) { last = k; chips.forEach((c, i) => c.classList.toggle('on', i < k));
         const [, ready, away] = k ? STEPS[k - 1] : ['', 0, 0];
-        hl.textContent = '';
-        if (ready) { const b = document.createElement('b'); b.textContent = ready; hl.append(L.pour, b, ready === 1 ? L.one : L.many); }
-        else hl.textContent = k ? L.none : L.ask;
-        sub.textContent = k ? L.away(away) : L.tap; }
+        count(hl, sub, k, ready, away); }
     } else last = -1;
     if (step === 1) rows.forEach((x, i) => x.classList.toggle('on', i < Math.ceil(t * rows.length)));
     if (step === 2) lis.forEach((x, i) => x.classList.toggle('on', i < Math.ceil(t * lis.length)));

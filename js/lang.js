@@ -1,6 +1,7 @@
 // Site language. Loaded in <head> (not deferred) so a Spanish browser's first visit to the English page goes to /es/
 // before it paints. The EN/ES link remembers the choice, so the redirect never fights it. Opening the app carries the
 // page's language into the app, unless the app already has one picked.
+document.documentElement.classList.add('js'); // the hero's cart waits for its script only when scripts run
 (() => {
   const es = document.documentElement.lang.startsWith('es');
   let pick = null;
