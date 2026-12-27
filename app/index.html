@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qtUPiipHKGDt06RIxhRm3e8Ipj2eRy7ERCe4EEKDyXI=' 'sha256-pf7tWOrsE9b2tkrGNE1FEjE5xIRVj3W/zCRET+RrMQk=' 'sha256-YGKZrawEsyJdH7npDJb0gZl2Tl7W+STqsrBG9Kni8uE=' 'sha256-uqifSr1Pq+B/GbvByfx3YdGycKBsCzjTJ32w2CPOF0g=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cart-pour.goatcounter.com; connect-src 'self' https://cart-pour.goatcounter.com; font-src 'self' data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qtUPiipHKGDt06RIxhRm3e8Ipj2eRy7ERCe4EEKDyXI=' 'sha256-pf7tWOrsE9b2tkrGNE1FEjE5xIRVj3W/zCRET+RrMQk=' 'sha256-YGKZrawEsyJdH7npDJb0gZl2Tl7W+STqsrBG9Kni8uE=' 'sha256-iJVB3DgX62tZuYv/kX0lZctOG0v4ftdvvfOFT0797iI=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cart-pour.goatcounter.com; connect-src 'self' https://cart-pour.goatcounter.com; font-src 'self' data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CartPour</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff4fc8'/%3E%3Cstop offset='.5' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='14' cy='14' r='14' fill='url(%23g)'/%3E%3Cpath d='M7.5 8.5h13L14 15.5z' fill='white'/%3E%3Cpath d='M14 15.5v5.5M10.5 21h7' stroke='white' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
@@ -855,6 +855,9 @@ html[data-motion="reduce"] .shim{background:none;color:var(--muted)}}
  :is(#azs,#oaz){max-block-size:calc((100svh - 184px)/var(--z,1))} /* clear of the bar */
  html.enter .pbar>*{animation:none!important}
 }
+/* the Android app shrinks the page for the keyboard: no bar on top of it while you type (KB, in the script) */
+html[data-kb] .pbar{display:none}html[data-kb] .top{margin-bottom:14px}html[data-kb] :is(.toast,.peek){bottom:12px}
+@media(max-height:420px){html[data-ty] .pbar{display:none}html[data-ty] .top{margin-bottom:14px}} /* a tall keyboard: the bar must not land in the header either, even for a frame, or the box you type in jumps */
 /* ===== Accessibility settings (Menu): text size (WCAG 1.4.4), reduce motion (2.2.2, 2.3.3), higher contrast (1.4.3, 1.4.6, 1.4.11), underline links (1.4.1) ===== */
 /* text size scales the whole app: most sizes are fixed pixels, so scaling the root font alone would miss them */
 html[data-text="l"]{--z:1.15}html[data-text="xl"]{--z:1.3}
@@ -2080,6 +2083,10 @@ function fitRows(id){const box=$(id),all=fitRows.all||(fitRows.all={}),items=[..
  let n=items.length-k;for(let i=k;i<items.length;i++)items[i].hidden=true;t.textContent=`+${n} more`;
  while(rows()>3&&n<items.length){n++;items[items.length-n].hidden=true;t.textContent=`+${n} more`}}
 const refit=()=>{fitRows('mine');fitRows('zmine')};addEventListener('resize',()=>requestAnimationFrame(refit));
+// The keyboard is open when the page got much shorter while you were in a text box (phone bar only); it is closed once the height is back. Closing it with Back keeps the focus, so focus alone can't tell
+const KB={w:innerWidth,h:innerHeight};addEventListener('resize',()=>{const w=innerWidth,h=innerHeight,d=document.documentElement;if(w!==KB.w)d.removeAttribute('data-ty');if(w!==KB.w||h>KB.h){KB.w=w;KB.h=h}
+ d.toggleAttribute('data-kb',w<=600&&KB.h>420&&h<KB.h-120&&(d.hasAttribute('data-kb')||!!document.activeElement?.matches('[enterkeyhint]')))});
+addEventListener('focusin',e=>document.documentElement.toggleAttribute('data-ty',KB.w<=600&&KB.h>420&&e.target.matches('[enterkeyhint]')));
 const MOST=(()=>{const n={};MAIN.forEach(c=>c.i.forEach(x=>{if(x.k!=='water'&&x.k!=='ice')n[x.k]=(n[x.k]||0)+1}));return Object.keys(n).sort((a,b)=>n[b]-n[a]).slice(0,24)})();
 // quick jumps: the result section headings (Two ingredients away sits inside its dropdown's summary)
 // off-screen cards skip rendering (content-visibility) and guess their height; render them all until the jump's scroll ends,
