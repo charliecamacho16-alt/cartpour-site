@@ -3,9 +3,11 @@ const ES = document.documentElement.lang.startsWith('es');
 const L = ES ? {
   pour: 'Puedes servir ', one: ' bebida esta noche.', many: ' bebidas esta noche.', none: 'Aún no hay nada listo para servir.',
   ask: '¿Qué tienes en tu barra?', tap: 'Toca las botellas que tienes.', away: n => `${n} bebidas más están a una botella.`,
+  open: n => n === 1 ? 'Abrir con esta botella' : `Abrir con estas ${n} botellas`,
 } : {
   pour: 'You can pour ', one: ' drink tonight.', many: ' drinks tonight.', none: 'Nothing ready to pour yet.',
   ask: 'What’s on your shelf?', tap: 'Tap the bottles you own.', away: n => `${n} more are one bottle away.`,
+  open: n => n === 1 ? 'Open with this bottle' : `Open with these ${n} bottles`,
 };
 // "You can pour N drinks tonight." and the line under it, as the app writes them; k = 0 means nothing is selected
 const count = (hl, sub, k, ready, away) => {
@@ -45,6 +47,7 @@ if (SM) {
 // recipe book (December 2026); _tests/cart.py compares all 1,024 possible carts with the app, so run it when recipes change.
 const MAKES = [13,88,536,896,292,522,262,887];
 const NEAR = [[1,1],[2,4],[4,1],[6,1],[9,2],[13,1],[16,2],[24,2],[28,2],[32,7],[34,1],[36,1],[40,2],[44,1],[48,1],[64,3],[128,7],[258,1],[260,2],[262,3],[272,1],[276,1],[288,1],[384,2],[388,1],[512,1],[514,1],[522,1],[525,1],[528,1],[536,2],[540,2],[544,1],[640,1],[644,1],[770,6],[774,1],[788,1],[800,1]];
+const SHELF = ['tequila', 'gin', 'triple-sec', 'lime-juice', 'rum', 'vodka', 'cola', 'whiskey', 'lemon-juice', 'simple-syrup']; // the bottles, as the app's #add= link names them
 const PLAY = [[0, 950], [2, 330], [3, 330], [1, 560], [8, 330], [9, 560], [4, 560], [7, 560]]; // the cart's own demo: bottle, pause before it in ms
 const missing = (m, s) => { let k = 0; for (let x = m & ~s; x; x &= x - 1) k++; return k; };
 // the bottles in s: how many drinks are ready, and how many more are one bottle away
@@ -53,7 +56,7 @@ const tally = s => MAKES.reduce(([r, a], m) => { const k = missing(m, s); return
   const cart = document.getElementById('cart');
   if (!cart) return;
   const btls = [...cart.querySelectorAll('.btl')], glasses = [...cart.querySelectorAll('.gls li')];
-  const n = cart.querySelector('.n'), a = cart.querySelector('.a');
+  const n = cart.querySelector('.n'), a = cart.querySelector('.a'), open = cart.querySelector('.slab .btn');
   let s = btls.reduce((x, b, i) => x | (b.getAttribute('aria-pressed') === 'true') << i, 0), timer = 0;
   const show = next => {
     btls.forEach((b, i) => { const on = next >> i & 1; b.setAttribute('aria-pressed', !!on); b.classList.toggle('new', !!(on && !(s >> i & 1))); });
@@ -62,11 +65,13 @@ const tally = s => MAKES.reduce(([r, a], m) => { const k = missing(m, s); return
       li.classList.toggle('on', on); li.classList.toggle('new', on && !was);
     });
     s = next; count(n, a, next, ...tally(next));
+    const have = SHELF.filter((_, i) => next >> i & 1); // what stands on the cart goes along to the app; an empty cart keeps the button's place
+    open.style.visibility = have.length ? '' : 'hidden'; open.textContent = L.open(have.length); open.href = '/app/#add=' + have;
   };
   cart.addEventListener('click', e => {
     const i = btls.indexOf(e.target.closest('.btl'));
     if (i < 0) return;
-    clearTimeout(timer); n.parentNode.setAttribute('role', 'status'); // your own taps are read out, the demo's are not
+    clearTimeout(timer); n.setAttribute('role', 'status'); a.setAttribute('role', 'status'); // your own taps are read out, the demo's are not
     show(s ^ 1 << i);
   });
   // the header's button stays quiet while the big one is on screen, and takes over once that has scrolled away

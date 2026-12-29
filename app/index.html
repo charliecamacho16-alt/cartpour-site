@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qtUPiipHKGDt06RIxhRm3e8Ipj2eRy7ERCe4EEKDyXI=' 'sha256-pf7tWOrsE9b2tkrGNE1FEjE5xIRVj3W/zCRET+RrMQk=' 'sha256-YGKZrawEsyJdH7npDJb0gZl2Tl7W+STqsrBG9Kni8uE=' 'sha256-PAXDAmjDOIN1fZsAVz6Ib3OVkh218odQviKuMrITiio=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cart-pour.goatcounter.com; connect-src 'self' https://cart-pour.goatcounter.com; font-src 'self' data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qtUPiipHKGDt06RIxhRm3e8Ipj2eRy7ERCe4EEKDyXI=' 'sha256-pf7tWOrsE9b2tkrGNE1FEjE5xIRVj3W/zCRET+RrMQk=' 'sha256-YGKZrawEsyJdH7npDJb0gZl2Tl7W+STqsrBG9Kni8uE=' 'sha256-BoTd+i+IBi+5Mov6rq+eIkhfeNCY0CCTbv0OxsaY35w=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cart-pour.goatcounter.com; connect-src 'self' https://cart-pour.goatcounter.com; font-src 'self' data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CartPour</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff4fc8'/%3E%3Cstop offset='.5' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='14' cy='14' r='14' fill='url(%23g)'/%3E%3Cpath d='M7.5 8.5h13L14 15.5z' fill='white'/%3E%3Cpath d='M14 15.5v5.5M10.5 21h7' stroke='white' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
@@ -203,7 +203,7 @@ h3{font-size:18px;font-weight:600;line-height:1.3}
 .mpill .menu+.menu{border-radius:0 999px 999px 0}.mpill .menu:first-child{border-radius:999px 0 0 999px}
 #settings[data-v="fav"] #setd,#settings[data-v="set"] #favd{display:none}
 #bar h2 small{margin-left:6px;font:600 15px var(--sans);color:var(--muted);letter-spacing:0} /* the bottle count beside "Your bar" */
-.steps .lk{margin:0;padding:0}
+#greet2 [data-pg]{margin:0;padding:0}
 #nb{display:block;margin-top:6px}#nb .lk{margin:0;padding:6px 0;font-weight:600;text-align:left} /* the best next bottle, under the headline */ /* "Try Zero Proof" sits inline in the fourth step */
 .jb .jbbar{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--text)}.jb .jbbar svg{width:15px;height:15px}
 @media(min-width:1000px){.jb .jbbar{display:none}} /* the bar is beside the drinks there */
@@ -342,10 +342,16 @@ button.p.m::after{content:"+";margin-left:6px;font-weight:600}
 .rrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .rrow .morph{flex:1 1 240px}@media(max-width:600px){.rrow .morph.shut{flex:0 0 auto}}.rrow .rtools{margin-top:0}
 #recent{margin-top:16px}#recent:empty{display:none}#recent .lab{margin:0 0 8px}
-/* first-run steps under the headline */
-.steps{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 8px}
-.steps>span{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--text)}
-.steps b{display:grid;place-items:center;width:24px;height:24px;border-radius:99px;font-size:13px;color:#fff;background:var(--hot,var(--accent))}
+/* Quick start: a ready-made shelf for an empty bar */
+#qs .chip{white-space:nowrap}#qsb{margin-bottom:14px}#qsb .lab{margin-top:10px}
+/* the bar link: its card in Settings, and the question a link asks */
+.mvb{padding:16px;border:1px solid var(--chip-border);border-radius:var(--radius-inner);background:var(--surface)}.mvb p{margin:0 0 12px}.mvb .chip{width:100%;min-height:44px;justify-content:center}
+#ask{width:min(340px,calc(100vw - 32px));padding:24px;border:0;border-radius:var(--radius-card);background:var(--ground);color:var(--text)}#ask::backdrop{background:rgba(0,0,0,.2)}
+#ask h2{margin:0 0 8px;font-size:22px;font-weight:600}#ask p{margin:0 0 18px;color:var(--muted);font-size:16px}#ask div{display:flex;gap:10px}#ask .chip{flex:1;min-height:44px;justify-content:center}
+/* keep CartPour on your phone: under a recipe, once */
+.inst{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:16px;border:1px solid var(--chip-border);border-radius:var(--radius-inner);background:var(--ground)}
+.inst>svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--link,var(--accent));stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.inst>div{flex:1}.inst b{font-weight:600}.inst p{margin:2px 0 0;color:var(--muted)}
+.inst .chip{margin-top:12px;min-height:44px}.inst .menu{flex:none;margin:-10px -10px 0 0;border:0;background:none;box-shadow:none}.inst .menu svg{fill:none}
 .zlink{margin:24px 0 0;grid-column:1/-1}
 .c .shr{margin-top:14px}.c.buy .cpy{justify-self:start;margin-bottom:12px}
 /* toast: bottom of the screen, above Back to top and the count pill */
@@ -911,6 +917,9 @@ html[data-calm] h1::after,html[data-calm] h1 .num{animation:none!important}
 <details class="mfold" id="favd" open><summary><h2 id="favs-h">Favorites <b id="favb"></b></h2></summary>
 <div id="fav" aria-labelledby="favs-h"></div></details>
 <details class="mfold" id="setd" open><summary><h2 id="settings-h">Settings</h2></summary>
+<fieldset><legend>Your bar</legend>
+<div class="mvb"><p>Move it to another phone or browser. The link holds only your bottles and favorites.</p><button class="chip on" id="cplink" type="button">Copy my bar link</button></div>
+</fieldset>
 <fieldset><legend>Theme</legend>
 <label><input type="radio" name="theme" value="light">Light</label>
 <label><input type="radio" name="theme" value="dark">Dark</label>
@@ -933,13 +942,15 @@ html[data-calm] h1::after,html[data-calm] h1 .num{animation:none!important}
 </fieldset></details>
 <button class="chip on" id="sclose">Done</button>
 </div></dialog>
+<dialog id="ask" aria-labelledby="ask-h"><h2 id="ask-h">Add this bar?</h2><p id="askt"></p><div><button class="chip on" type="button" value="1">Add them</button><button class="chip" type="button">Not now</button></div></dialog>
 <h1 id="greet">What’s on your shelf?</h1>
-<p class="sub" id="greet2">Select the bottles you own and see what you can make. Ice and water are assumed.</p>
+<p class="sub" id="greet2">Select your bottles to see what you can make.</p>
 <div id="rnowbox" hidden><div class="rnowh"><h2>Ready now</h2><a class="lk jump" href="#out">See all <span id="rnown"></span></a></div><div class="strip" id="rnow" data-via="rnow"></div></div>
 <section id="t1">
 <div class="side" id="bar">
 <h2>Your bar <small id="barn"></small></h2>
 <p class="hint">Type a bottle, like gin, or tap it on a shelf below.</p>
+<div id="qsb" hidden><p class="lab">Quick start</p><div class="strip" id="qs"></div></div>
 <div class="labrow"><p class="lab">On your shelf</p><button class="clr" id="clr" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Clear all</button></div>
 <div id="mine" class="row"></div>
 <p class="lab" id="mostl">Most used</p><div class="strip" id="most"></div>
@@ -1023,7 +1034,7 @@ const ES={
 // header, menu, settings, page switcher
 "Menu":"Menú","My ingredients":"Mis ingredientes","Find a recipe":"Buscar receta","Sections":"Secciones","Favorites":"Favoritos","Settings":"Ajustes","Theme":"Tema","Light":"Claro","Dark":"Oscuro","Match device":"Igual que el dispositivo","Language":"Idioma","Done":"Listo","Tap the ☆ on any drink to keep it here.":"Toca la ☆ de cualquier bebida para guardarla aquí.","CartPour, switch page":"CartPour, cambiar de página","CartPour Zero Proof, switch page":"CartPour Sin Alcohol, cambiar de página","Page":"Página","Cocktails":"Cócteles","The full bar and every recipe":"La barra completa y todas las recetas","Zero Proof":"Sin Alcohol","Non-alcoholic drinks":"Bebidas sin alcohol","Skip to drinks":"Ir a las bebidas","Back to top":"Volver arriba",
 // greeting
-"What’s on your shelf?":"¿Qué tienes en tu barra?","Select the bottles you own and see what you can make. Ice and water are assumed.":"Marca las botellas que tienes y mira qué puedes servir. Se cuenta con hielo y agua.","Look up a recipe":"Busca una receta","Type a drink or one of its other names.":"Escribe una bebida o uno de sus otros nombres.","You can pour":"Puedes servir","drinks tonight.":"bebidas esta noche.","drink tonight.":"bebida esta noche.","Nothing ready to pour yet.":"Aún no hay nada listo para servir.","more drinks are one bottle away. Ice and water are assumed.":"bebidas más están a una botella. Se cuenta con hielo y agua.","more drink is one bottle away. Ice and water are assumed.":"bebida más está a una botella. Se cuenta con hielo y agua.","Add a spirit and a mixer or citrus to get started. Ice and water are assumed.":"Añade un destilado y un refresco o cítricos para empezar. Se cuenta con hielo y agua.","Show the drinks":"Ver las bebidas","ready to mix":"listas para preparar","one bottle away":"a una botella",
+"What’s on your shelf?":"¿Qué tienes en tu barra?","Select your bottles to see what you can make.":"Elige tus botellas y mira qué puedes preparar.","Select your bottles to see what you can make. Not drinking?":"Elige tus botellas y mira qué puedes preparar. ¿No tomas?","Look up a recipe":"Busca una receta","Type a drink or one of its other names.":"Escribe una bebida o uno de sus otros nombres.","You can pour":"Puedes servir","drinks tonight.":"bebidas esta noche.","drink tonight.":"bebida esta noche.","Nothing ready to pour yet.":"Aún no hay nada listo para servir.","more drinks are one bottle away. Ice and water are assumed.":"bebidas más están a una botella. Se cuenta con hielo y agua.","more drink is one bottle away. Ice and water are assumed.":"bebida más está a una botella. Se cuenta con hielo y agua.","Add a spirit and a mixer or citrus to get started. Ice and water are assumed.":"Añade un destilado y un refresco o cítricos para empezar. Se cuenta con hielo y agua.","Show the drinks":"Ver las bebidas","ready to mix":"listas para preparar","one bottle away":"a una botella",
 // your bar
 "Your bar":"Tu barra","Type an ingredient, e.g. gin…":"Escribe un ingrediente, p. ej. ginebra…","Add an ingredient":"Añadir un ingrediente","On your shelf":"En tu estante","Nothing yet.":"Nada todavía.","Clear all":"Borrar todo","Pouring the menu…":"Sirviendo el menú…","No match yet.":"Sin coincidencias.","Only show drinks I can fully garnish":"Mostrar solo bebidas que puedo decorar por completo","Specialty liqueurs & schnapps":"Licores especiales y schnapps",
 "Base spirits":"Destilados","Liqueurs":"Licores","Aperitifs, wine & bitters":"Aperitivos, vinos y amargos","Mixers & juices":"Refrescos y jugos","Syrups & pantry":"Jarabes y despensa","Garnishes":"Decoraciones",
@@ -1041,7 +1052,10 @@ const ES={
 // zero proof
 "Non-alcoholic drinks: all the flavor, none of the proof.":"Bebidas sin alcohol: todo el sabor, nada de alcohol.","Your shelf":"Tu estante","Select what you have for mocktails. Water and ice are assumed. This shelf is separate from the bar.":"Marca lo que tienes para mocktails. Se cuenta con agua y hielo. Este estante es independiente de la barra.","Search, e.g. mint or ginger…":"Busca, p. ej. menta o jengibre…","Search Zero Proof drinks":"Buscar bebidas sin alcohol","Ready to make":"Listas para preparar","Everything else":"Todo lo demás","No drinks match that. Try one word, like an ingredient.":"Ninguna bebida coincide. Prueba con una palabra, como un ingrediente.","Juices":"Jugos","Sodas & sparkling":"Refrescos y burbujas","Syrups & sweeteners":"Jarabes y endulzantes","Fruit & herbs":"Frutas y hierbas","Dairy, coffee & tea":"Lácteos, café y té","Spices & pantry":"Especias y despensa",
 // November 2026 additions (strips, quick jumps, accessibility, first-open steps)
-"Accessibility":"Accesibilidad","Text size":"Tamaño del texto","Default":"Predeterminado","Large":"Grande","Largest":"Muy grande","Reduce motion":"Reducir movimiento","Higher contrast":"Más contraste","Underline links":"Subrayar enlaces","Calm decorations":"Decoraciones en calma","Favorites and settings":"Favoritos y ajustes","Famous drinks":"Bebidas famosas","Filters":"Filtros","Flavor":"Sabor","Brand":"Marca","Narrow the drinks by flavor or theme, or see a brand’s own cocktails.":"Filtra las bebidas por sabor o temática, o mira los cócteles propios de una marca.","Where each drink was first made, as far as the records show. “(likely)” marks an origin that is disputed or not certain.":"Dónde se preparó cada bebida por primera vez, según los registros. “(probable)” marca un origen disputado o incierto.","Most used":"Más usados","Ready now":"Listas ahora","See all":"Ver las","Show more":"Mostrar más","Ready":"Listas","Next buys":"Próximas compras","One away":"A uno","Two away":"A dos","More":"Más","How to make it":"Cómo se prepara","Recipes":"Recetas","Show less":"Mostrar menos","All drinks, A–Z":"Todas las bebidas, A–Z","Cheers!":"¡Salud!","Yours is ready. Enjoy it slowly.":"Tu bebida está lista. Disfrútala con calma.","Shuffle another":"Otra al azar","Add to favorites":"Añadir a favoritos","In favorites":"En favoritos","Share recipe":"Compartir receta","Recently viewed":"Vistas hace poco","All drinks":"Todas las bebidas","More like this":"Más como esta","Browse recipes":"Explorar recetas","Shopping list":"Lista de compras","Shopping list copied":"Lista de compras copiada","Recipe copied":"Receta copiada","Couldn’t copy":"No se pudo copiar","Copy shopping list":"Copiar lista de compras","Undo":"Deshacer","See them":"Verlas","Search":"Buscar","Shuffle":"Al azar","Type a bottle, like gin, or tap it on a shelf below.":"Escribe una botella, como ginebra, o tócala en un estante de abajo.","Type or select your bottles":"Escribe o marca tus botellas","See what you can make":"Mira qué puedes preparar","Tap a drink for the recipe":"Toca una bebida para ver la receta","Not drinking?":"¿No bebes?","Try Zero Proof":"Prueba Sin Alcohol","Not drinking tonight?":"¿No bebes esta noche?","Try Zero Proof mocktails":"Prueba los mocktails Sin Alcohol","Ice and water are assumed.":"Se cuenta con hielo y agua.","Picks from drinks you can make, when your bar has any":"Elige entre las bebidas que puedes preparar, cuando tu barra tenga alguna","Jump to a section":"Ir a una sección","Jump to a spirit":"Ir a un destilado","Jump to a glass":"Ir a un vaso","Jump to a country":"Ir a un país","Jump to a letter in the drinks":"Ir a una letra de las bebidas","USA":"EE. UU.","UK":"R. U.",
+"Accessibility":"Accesibilidad","Text size":"Tamaño del texto","Default":"Predeterminado","Large":"Grande","Largest":"Muy grande","Reduce motion":"Reducir movimiento","Higher contrast":"Más contraste","Underline links":"Subrayar enlaces","Calm decorations":"Decoraciones en calma","Favorites and settings":"Favoritos y ajustes","Famous drinks":"Bebidas famosas","Filters":"Filtros","Flavor":"Sabor","Brand":"Marca","Narrow the drinks by flavor or theme, or see a brand’s own cocktails.":"Filtra las bebidas por sabor o temática, o mira los cócteles propios de una marca.","Where each drink was first made, as far as the records show. “(likely)” marks an origin that is disputed or not certain.":"Dónde se preparó cada bebida por primera vez, según los registros. “(probable)” marca un origen disputado o incierto.","Most used":"Más usados","Ready now":"Listas ahora","See all":"Ver las","Show more":"Mostrar más","Ready":"Listas","Next buys":"Próximas compras","One away":"A uno","Two away":"A dos","More":"Más","How to make it":"Cómo se prepara","Recipes":"Recetas","Show less":"Mostrar menos","All drinks, A–Z":"Todas las bebidas, A–Z","Cheers!":"¡Salud!","Yours is ready. Enjoy it slowly.":"Tu bebida está lista. Disfrútala con calma.","Shuffle another":"Otra al azar","Add to favorites":"Añadir a favoritos","In favorites":"En favoritos","Share recipe":"Compartir receta","Recently viewed":"Vistas hace poco","All drinks":"Todas las bebidas","More like this":"Más como esta","Browse recipes":"Explorar recetas","Shopping list":"Lista de compras","Shopping list copied":"Lista de compras copiada","Recipe copied":"Receta copiada","Couldn’t copy":"No se pudo copiar","Copy shopping list":"Copiar lista de compras","Undo":"Deshacer","See them":"Verlas","Search":"Buscar","Shuffle":"Al azar","Type a bottle, like gin, or tap it on a shelf below.":"Escribe una botella, como ginebra, o tócala en un estante de abajo.","Quick start":"Empieza rápido","Basic bar":"Barra básica","Rum night":"Noche de ron","Tequila night":"Noche de tequila",
+"Move it to another phone or browser. The link holds only your bottles and favorites.":"Llévala a otro teléfono o navegador. El enlace solo contiene tus botellas y favoritos.","Copy my bar link":"Copiar enlace de mi barra","Bar link copied":"Enlace copiado","Add this bar?":"¿Añadir esta barra?","Add them":"Añadir","Not now":"Ahora no","Bar added":"Barra añadida","This bar is already here":"Esta barra ya está aquí",
+"Keep CartPour on your phone":"Ten CartPour en tu teléfono","Tap Share, then “Add to Home Screen”. It opens like an app and works offline.":"Toca Compartir y luego “Agregar a pantalla de inicio”. Se abre como una app y funciona sin conexión.","It opens like an app and works offline.":"Se abre como una app y funciona sin conexión.","Install":"Instalar","Close":"Cerrar","What can you make tonight?":"¿Qué puedes preparar esta noche?",
+"Try Zero Proof":"Prueba Sin Alcohol","Not drinking tonight?":"¿No tomas esta noche?","Try Zero Proof mocktails":"Prueba los mocktails Sin Alcohol","Picks from drinks you can make, when your bar has any":"Elige entre las bebidas que puedes preparar, cuando tu barra tenga alguna","Jump to a section":"Ir a una sección","Jump to a spirit":"Ir a un destilado","Jump to a glass":"Ir a un vaso","Jump to a country":"Ir a un país","Jump to a letter in the drinks":"Ir a una letra de las bebidas","USA":"EE. UU.","UK":"R. U.",
 };
 // sentences built with numbers or names
 const kes=k=>KES[k]||k,ges=g=>g.split(' or ').map(x=>kes(x)).join(' o '),pls=(n,a,b)=>n==1?a:b;
@@ -1057,6 +1071,8 @@ const ESRX=[
  [/^\+(\d+) more$/,(m,n)=>'+'+n+' más'],
  [/^(\d+) bottles?$/,(m,n)=>n+' '+pls(n,'botella','botellas')],
  [/^(\d+) ingredients?$/,(m,n)=>n+' '+pls(n,'ingrediente','ingredientes')],
+ [/^Added (\d+) (bottle|item)s?$/,(m,n,w)=>'Se '+pls(n,'añadió ','añadieron ')+n+' '+(w==='bottle'?pls(n,'botella','botellas'):pls(n,'elemento','elementos'))],
+ [/^(?:(\d+) bottles?)?(?: and )?(?:(\d+) favorites?)? from your link\. What’s already here stays\.$/,(m,b,f)=>[b&&b+' '+pls(b,'botella','botellas'),f&&f+' '+pls(f,'favorito','favoritos')].filter(Boolean).join(' y ')+' de tu enlace. Lo que ya tienes aquí se queda.'],
  [/^Cleared (\d+) (bottles|items)$/,(m,n,w)=>'Se quitaron '+n+(w==='bottles'?' botellas':' elementos')],
  [/^Favorites, (\d+) ready$/,(m,n)=>'Favoritos, '+n+' '+pls(n,'listo','listos')],
  [/^Show all \((\d+)\)$/,(m,n)=>'Mostrar todas ('+n+')'],
@@ -2007,7 +2023,7 @@ const sec=(t,a,o={})=>{if(!a.length)return'';
  if(o.cap)AZL.push({id,t,n:a.map(x=>x.c.n),g:g&&a.map(x=>g(x.c)||NOGROUP[s])}); // every name (and group) in the list, shown or not, for the A–Z strip and the spirit row // more: true shows every card; a number, how many times "Show more" was tapped
  a.slice(0,cut).forEach(x=>{if(g&&g(x.c)!==last){last=g(x.c);h+=`<p class="cg" data-n="${last||NOGROUP[s]}">${last||NOGROUP[s]}</p>`}
   else if(gm&&gm(x)!==last){last=gm(x);h+=`<p class="cg" data-n="${last}">Needs ${last}<small>${gc[last]}</small></p>`}h+=card(x,o.plain)});
- return`<h2 data-n="${t}">${t}<small>${a.length}</small></h2>`+h+(a.length>cut?`<div class="smw"><button class="chip smore" id="${id}">Show more</button>${n>=5?`<button class="chip smore" id="${id}-all">Show all (${a.length-cut})</button>`:''}</div>`:'')};
+ return`<h2 data-n="${t}">${t}<small>${o.n||a.length}</small></h2>`+h+(a.length>cut?`<div class="smw"><button class="chip smore" id="${id}">Show more</button>${n>=5?`<button class="chip smore" id="${id}-all">Show all (${a.length-cut})</button>`:''}</div>`:'')};
 // Collapsed dropdowns (Two ingredients away, All drinks): each keeps its open state across redraws, keyed by its "Show all" id
 const OPEN={},SHOW={}; // SHOW: which result lists have had "Show all" pressed, keyed by the button's id
 // results letters (#oaz): while sorted by name, every letter in the lists (AZL, built by sec()), not only the cards on show,
@@ -2132,7 +2148,7 @@ function draw(){AZL=[];$('t1').classList.toggle('hasbar',sel.size>0); // phones:
   U=new Set(sel);sel.forEach(k=>EXP[k]&&U.add(EXP[k]));
  $('mine').innerHTML=sel.size?[...sel].map(k=>`<button class="chip on x" data-k="${k}" aria-label="Remove ${k}">${k}<svg aria-hidden="true" viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6"/></svg></button>`).join(''):'';$('clr').hidden=sel.size<2;
  // your bottles sit at the top of Your bar, with the count in its heading; nothing shows there until you add one
- $('mine').hidden=$('mine').previousElementSibling.hidden=!sel.size;$('barn').textContent=sel.size?`${sel.size} bottle${sel.size>1?'s':''}`:'';fitRows('mine');
+ $('mine').hidden=$('mine').previousElementSibling.hidden=!sel.size;$('qsb').hidden=!!sel.size;document.querySelector('#bar .hint').hidden=!sel.size;$('barn').textContent=sel.size?`${sel.size} bottle${sel.size>1?'s':''}`:'';fitRows('mine');
  // the 12 most used bottles you don't have yet, shown spirits first, then mixers (juices, sodas, syrups), then liqueurs (and aperitifs, wine, bitters)
  const rk=k=>{const t=(GR.find(([,l])=>l.split(',').includes(k))||[''])[0];return t==='Base spirits'?0:/Mixers|Syrups/.test(t)?1:2};
  const mu=MOST.filter(k=>!sel.has(k)).slice(0,12).sort((a,b)=>rk(a)-rk(b));$('most').innerHTML=mu.map(k=>`<button class="chip" data-k="${k}">+ ${k}</button>`).join('');$('mostl').hidden=!mu.length;
@@ -2162,7 +2178,7 @@ function draw(){AZL=[];$('t1').classList.toggle('hasbar',sel.size>0); // phones:
   BN=sel.size;
   $('fsum').innerHTML=on?(n?`<b>${n}</b> drink${n>1?'s':''} match`+(sel.size?` · <b>${ready}</b> ready · <b>${r.length-ready}</b> one away`:''):'No drinks match that.')+' <button class="lk" id="fclr">Clear filters</button>':'';
   const R=sec('Ready to mix',r.filter(x=>!x.m.length),{cap:1,more:SHOW.moreR,id:'moreR'}),O=sec('One ingredient away',r.filter(x=>x.m.length),{cap:1,more:SHOW.more1,id:'more1',gm:1});
-  $('out').innerHTML=(sel.size?((R?R+buy(hit)+O:O+buy(hit)) /* nothing ready yet: the near misses lead */+away2(hit.filter(x=>x.m.length===2&&x.c.i.some(i=>has(i.k)))) /* only drinks that use something on the shelf */+sec('Needs more ingredients',rest,{cap:1,by:1})||(on?NOMATCH:'<h2>Nothing yet</h2><p class="mu">Add a spirit plus a mixer or some citrus and drinks will appear.</p>')):on?(n?sec('Matching drinks',hit,{cap:1,plain:1}):NOMATCH):'<p class="mu">Add what you own to see what you can make, or pick a flavor above.</p>'+drop('All drinks',hit,{cap:1,plain:1,id:'more'}))+'<p class="mu zlink">Not drinking tonight? <button class="lk" data-pg="zero">Try Zero Proof mocktails</button></p>';
+  $('out').innerHTML=(sel.size?((R?R+buy(hit)+O:O+buy(hit)) /* nothing ready yet: the near misses lead */+away2(hit.filter(x=>x.m.length===2&&x.c.i.some(i=>has(i.k)))) /* only drinks that use something on the shelf */+sec('Needs more ingredients',rest,{cap:1,by:1})||(on?NOMATCH:'<h2>Nothing yet</h2><p class="mu">Add a spirit plus a mixer or some citrus and drinks will appear.</p>')):on?(n?sec('Matching drinks',hit,{cap:1,plain:1}):NOMATCH):'<p class="mu">Add what you own to see what you can make, or pick a flavor above.</p>'+drop('All drinks',hit,{cap:1,plain:1,id:'more',n:DB.length}))+'<p class="mu zlink">Not drinking tonight? <button class="lk" data-pg="zero">Try Zero Proof mocktails</button></p>';
   jumpBar();
   if(GROUP[sm]){const s=document.createElement('nav'),j=$('out').querySelector('.jb');s.className='jb sjb';s.setAttribute('aria-label','Jump to a '+{sp:'spirit',gl:'glass',cty:'country'}[sm]);
    j?j.after(s):$('out').prepend(s);s.style.top=(j?j.offsetHeight:0)+'px';SPK=-1;litJump()}
@@ -2180,6 +2196,9 @@ document.addEventListener('click',e=>{
    settle(go,()=>{const g=h.getBoundingClientRect().top-jbB();if(Math.abs(g-12)>4)go('instant')});return}
   const sp=e.target.closest('[data-sp]');if(sp){spGo(sp.dataset.sp);return}
   const mt=e.target.closest('[data-mtg]');if(mt){const a=fitRows.all;a[mt.dataset.mtg]=!a[mt.dataset.mtg];fitRows(mt.dataset.mtg);return}
+  const qs=e.target.closest('[data-qs]');if(qs){addSet(QUICK[qs.dataset.qs][1]);$('mine').firstChild.focus({preventScroll:true});return}
+  if(e.target.closest('[data-inst]')){const i=INST;INST=null;seen();i.prompt();e.target.closest('.inst').remove();return}
+  if(e.target.closest('[data-shut]')){seen();e.target.closest('.inst').remove();return}
   if(e.target.id==='tundo'){const u=UNDO;hideToast();if(u)u();return}
   if(e.target.id==='copylist'){copyText([loc('Shopping list'),...BUYL.map(t=>`- ${loc(t.k)} (${loc(t.n.length+' new drinks')})`)].join('\n'),'Shopping list copied');return}
   const sh=e.target.closest('[data-share]');if(sh){shareRecipe([...DB,...ZDB].find(c=>c.n===sh.dataset.share),sh.closest('.c'));return}
@@ -2196,7 +2215,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#clr')){const p=new Set(sel),d=()=>keep($('bar'),draw);sel.clear();d();toast(`Cleared ${p.size} bottles`,()=>{p.forEach(k=>sel.add(k));d()});return}
   if(e.target.id==='fclr'){fsel.clear();csel.clear();tsel.clear();$('fq').value='';more=false;draw();return}
   const mo=/^(more[21R]?)(-all)?$/.exec(e.target.id);if(mo){const k=mo[1],v=mo[2]?true:(+(k==='more'?more:SHOW[k])||0)+1;k==='more'?more=v:SHOW[k]=v;const w=e.target.parentNode;if(mo[2]){w.innerHTML=POUR;requestAnimationFrame(()=>setTimeout(()=>keep(w,draw)))}else keep(w,draw);return} // Show all can take half a second: paint the loader first
-  const t=e.target.closest('[data-t]');if(t){t.classList.contains('on')?toTop():tab(t.dataset.t);return}
+  const t=e.target.closest('button[data-t]');if(t){t.classList.contains('on')?toTop():tab(t.dataset.t);return}
   const r=e.target.closest('[data-r]');if(r){if($('settings').open)$('settings').close();const s=r.closest('[data-via]');if(s)VIA=s.dataset.via;else if(!r.closest('#rsug,#rec'))VIA='';if(r.closest('#t2')){const p=r.querySelector('.pic'),a=p&&[p,p.firstChild].map(e=>e.getBoundingClientRect());look(r.dataset.r);if(a)grow(p,...a)}
    else{if(VIA==='rnow')try{history.pushState({via:VIA},'','#r/'+slug(r.dataset.r))}catch(x){} // while this page still shows, so the browser finds its place again on Back
     tab('t2',r.dataset.r);window.scrollTo(0,0)}return}
@@ -2212,6 +2231,12 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-k]');
   if(b){const k=b.dataset.k,go=()=>{sel.has(k)?sel.delete(k):sel.add(k);q.value='';$('msg').textContent='';keep(b,draw)};const rm=!!b.closest('#mine')&&sel.has(k);b.closest('#most,#mine')?glide(go,k):go();if(rm)toast(`Removed ${k}`,()=>glide(()=>{sel.add(k);keep($('bar'),draw)},k))} // go() changes sel, so decide first
 });
+// Quick start: a shelf to begin with, and how many drinks it makes
+const QUICK=[['Basic bar',['vodka','gin','rum','whiskey','triple sec','lime juice','lemon juice','simple syrup','club soda','cola']],['Rum night',['rum','lime juice','simple syrup','mint leaves','club soda','cola','pineapple juice','coconut cream']],['Tequila night',['tequila','triple sec','lime juice','agave nectar','grapefruit soda','orange juice','grenadine']]];
+$('qs').innerHTML=QUICK.map(([t,l],i)=>{const h=new Set(l.concat(l.map(k=>EXP[k])));return`<button class="chip" type="button" data-qs="${i}">${t}<small>${MAIN.filter(c=>c.i.every(x=>h.has(x.k))).length} drinks</small></button>`}).join('');
+// add several bottles at once (to the Zero Proof shelf with z), with one message, one Undo and the headline that answers in view
+function addSet(l,z){const S=z?zsel:sel,n=l.filter(k=>!S.has(k)),go=f=>{n.forEach(f);BN=null;z?zdraw():draw();scrollTo(0,0)}; // BN: this message, not the first bottle's
+ if(n.length){go(k=>S.add(k));toast(`Added ${n.length} ${z?'item':'bottle'}${n.length>1?'s':''}`,()=>go(k=>S.delete(k)))}}
 // Most used and shelf chips glide between the two lists: each chip, and the blocks under them, slides from where it was on screen to where the
 // redraw put it. The real elements move (transform only), so a tap always lands, even on a chip that is still moving; reduce motion just redraws
 const spots=()=>new Map([...document.querySelectorAll('#mine [data-k],#most,#most [data-k],#mostl,#q,#dd')].map(e=>[e.dataset.k||e.id,[e,e.getBoundingClientRect()]]));
@@ -2245,7 +2270,10 @@ syncPage();
 const openSheet=v=>{const s=$('settings');s.dataset.v=v;s.setAttribute('aria-label',v==='fav'?'Favorites':'Settings');$(v==='fav'?'favd':'setd').open=true;
  document.querySelector(`[name=theme][value="${document.documentElement.dataset.theme||''}"]`).checked=true;document.querySelector(`[name=lang][value="${LANG}"]`).checked=true;
  const h=document.documentElement;document.querySelector(`[name=tsize][value="${h.dataset.text||''}"]`).checked=true;
- document.querySelectorAll('[name=a11y]').forEach(i=>i.checked=!!{m:h.dataset.motion,c:h.dataset.contrast,u:h.dataset.links,d:h.dataset.calm}[i.value]);s.showModal()};
+ document.querySelectorAll('[name=a11y]').forEach(i=>i.checked=!!{m:h.dataset.motion,c:h.dataset.contrast,u:h.dataset.links,d:h.dataset.calm}[i.value]);$('cplink').disabled=!(sel.size+FAV.size+zsel.size);s.showModal()};
+// the bar link: bottles, favorites and the Zero Proof shelf sit after the #, which browsers never send to a server
+$('cplink').onclick=()=>{const l=(p,s)=>s.size?`&${p}=`+[...s].map(slug).join(','):'';$('settings').close(); // first: an open dialog blocks the older way to copy, and hides the message
+ copyText((/^https?:/.test(location.protocol)?location.origin+location.pathname:'https://cartpour.com/app/')+'#bar='+[...sel].map(slug).join(',')+l('fav',FAV)+l('z',zsel),'Bar link copied')};
 $('menu').onclick=()=>openSheet('set');$('favbtn').onclick=()=>openSheet('fav');
 $('settings').onclick=e=>{if(e.target===e.currentTarget||e.target.id==='sclose')e.currentTarget.close()}; // a click on the backdrop lands on the dialog itself
 // accessibility settings: saved as barA11y; each one is an attribute on <html> that the stylesheet acts on
@@ -2313,7 +2341,7 @@ function reelTo(el,to){const from=REEL,t=String(to);REEL=to;
 function greet(){
  $('rnowbox').hidden=!$('t2').hidden||!GREET||!GREET[0];$('tick').hidden=!$('t2').hidden;
  if(!$('t2').hidden){$('greet').textContent='Look up a recipe';$('greet2').textContent='Type a drink or one of its other names.';return}
- if(!GREET){$('greet').textContent='What’s on your shelf?';$('greet2').innerHTML='<span class="steps"><span><b>1</b>Type or select your bottles</span><span><b>2</b>See what you can make</span><span><b>3</b>Tap a drink for the recipe</span><span><b>✦</b>Not drinking? <button type="button" class="lk" data-pg="zero">Try Zero Proof</button></span></span>Ice and water are assumed.';return}
+ if(!GREET){$('greet').textContent='What’s on your shelf?';$('greet2').innerHTML='Select your bottles to see what you can make. Not drinking? <button type="button" class="lk" data-pg="zero">Try Zero Proof</button>';return}
  const[r,o]=GREET;
  $('greet').innerHTML=r?`You can pour ${pl(r,'drink')} tonight.`:'Nothing ready to pour yet.';
  // the new number starts its shine where the ✦'s twinkle is now, so the two stay in step across redraws
@@ -2370,7 +2398,7 @@ function look(n,nav=n?'push':'replace'){const z=BOOK()===ZDB,was=CUR,y=scrollY,f
  $('rsug').innerHTML=LIST.map(c=>{const k=lt(chipName(c));return(!v&&!S&&k!==L?`<p class="cg">${L=k}</p>`:'')+rchip(c)}).join('');
  $('azs').innerHTML=[...$('rsug').querySelectorAll('.cg')].map(h=>`<button type="button" data-az="${h.textContent}" aria-label="${h.textContent}"><i>${h.textContent}</i></button>`).join('');$('azs').style.setProperty('--r',azRows($('azs').children.length))}
  if(nav!=='flip')$('rec').style.removeProperty('--d');
- if(n!==undefined||!CUR||CUR!==was)$('rec').innerHTML=CUR?`<div class="c" tabindex="-1">${recipe(CUR,1)}</div>`+kin(CUR):(v&&!m.length?`<p class="mu">No ${z?'mocktail':'cocktail'} matching “${v}” yet. Check the spelling, or try another name it goes by.</p>`:'');mixed();
+ if(n!==undefined||!CUR||CUR!==was)$('rec').innerHTML=CUR?`<div class="c" tabindex="-1">${recipe(CUR,1)}</div>`+inst()+kin(CUR):(v&&!m.length?`<p class="mu">No ${z?'mocktail':'cocktail'} matching “${v}” yet. Check the spelling, or try another name it goes by.</p>`:'');mixed();const ih=$('rec').querySelector('.inst');if(ih)SEEN.observe(ih);
  // the pager, and the open drink lit in the list; arrow keys move through the list, so Tab goes from it straight to the recipe
  const at=LIST.indexOf(CUR),l=$('rsug'),a=$('rall');$('rpg').hidden=!CUR;a.textContent=S?`${at+1} of ${S.length}${/^r/.test(VIA)?' ready':''}`:v&&m.length>1?`${m.length} matches`:'All drinks';
  a.classList.toggle('set',!!S);S?a.setAttribute('aria-label',`${a.textContent}. Back to ${VIA==='rnow'?'My ingredients':SHELVES().find(s=>s[0]===VIA)[1]}`):a.removeAttribute('aria-label');
@@ -2506,12 +2534,38 @@ function toast(m,undo,label){clearTimeout(TT);UNDO=undo||null;const t=$('toast')
  t.classList.toggle('undo',!!undo);t.classList.toggle('go',!!label);t.style.setProperty('--d',ms+'ms');bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';t.hidden=false;TT=setTimeout(hideToast,ms)} // the countdown bar restarts with each toast
 function copyText(t,done){const ok=()=>toast(done),old=()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Couldn’t copy')}a.remove()};
  navigator.clipboard?navigator.clipboard.writeText(t).then(ok,old):old()}
+// "Keep CartPour on your phone", under a recipe: on phones, in the web app, until it has been on screen once. In-app browsers (Instagram, TikTok) can't add it
+let INST=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e});
+const seen=()=>{try{localStorage.setItem('barInst','1')}catch(x){}},SEEN=new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();seen()}},{threshold:.6}),
+ inst=()=>{const ios='standalone' in navigator;let no=window.BarCartApp||!/^https?:/.test(location.protocol)||!matchMedia('(pointer:coarse)').matches||matchMedia('(display-mode:standalone)').matches||navigator.standalone||!ios&&!INST||/Instagram|FBA[NV]|musical_ly|TikTok|Bytedance|Snapchat/i.test(navigator.userAgent);
+  try{no=no||localStorage.getItem('barInst')}catch(e){no=true}
+  return no?'':`<div class="inst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ios?'M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2':'M12 3v12M8 11l4 4 4-4M5 21h14'}"/></svg><div><b>Keep CartPour on your phone</b><p>${ios?'Tap Share, then “Add to Home Screen”. ':''}It opens like an app and works offline.</p>${ios?'':'<button class="chip on" type="button" data-inst>Install</button>'}</div><button class="menu" type="button" data-shut aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`};
 // share a recipe as text (the amounts as shown, in the chosen servings and units); the phone's share sheet where there is one
+const pimg=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+// pic()'s drawing with the light theme's look written in, as a picture has no stylesheet to read; data:, which the site's security policy allows
+const art=c=>{const d=document.createElement('div');d.innerHTML=pic(c);
+ return pimg('data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="720" height="720" fill="none" stroke-linecap="round" stroke-linejoin="round"><style>.gb{fill:#fff;fill-opacity:.42}.gl{stroke:#3b2a8a;stroke-width:.95}.gs{stroke:#fff;stroke-width:.8;opacity:.85}.ic{fill:#fff;fill-opacity:.38;stroke:#fff;stroke-opacity:.8;stroke-width:.3}</style>${$('lq').parentNode.innerHTML}${d.querySelector('svg').innerHTML}</svg>`))};
+// with a picture where the phone takes files: the drawn drink, its name and what goes in it, 1080 by 1350
+async function shareCard(c){const v=document.createElement('canvas'),x=v.getContext('2d'),W=1080,H=1350,m=72,w=W-2*m;v.width=W;v.height=H;
+ const g=await art(c),logo=await pimg(document.querySelector('link[rel=icon]').href);
+ const a=160*Math.PI/180,q=(Math.abs(W*Math.sin(a))+Math.abs(H*Math.cos(a)))/2,sx=Math.sin(a)*q,sy=-Math.cos(a)*q,bg=x.createLinearGradient(W/2-sx,H/2-sy,W/2+sx,H/2+sy);
+ (c.z?['#d9f99d','#ccfbf1','#fef3c7']:['#fbcfe8','#ddd6fe','#cffafe']).forEach((k,i)=>bg.addColorStop([0,.55,1][i],k));x.fillStyle=bg;x.fillRect(0,0,W,H);
+ const DF='"Bricolage Grotesque",sans-serif',TF='Figtree,sans-serif',put=(t,y,f,k,X=m)=>{x.font=f;x.fillStyle=k;x.fillText(t,X,y)},
+  fit=(t,px,min,max,f)=>{for(;;px-=4){x.font=`${f[0]} ${px}px ${f[1]}`;const l=[''];t.split(' ').forEach(s=>{const n=l.length-1,j=l[n]?l[n]+' '+s:s;x.measureText(j).width<=w||!l[n]?l[n]=j:l.push(s)});if(px<=min||l.length<=max&&l.every(s=>x.measureText(s).width<=w))return[l,px]}};
+ x.drawImage(logo,m,m,78,78);put('CartPour',m+56,`700 48px ${DF}`,'#1a1440',m+102);
+ let y=H-m-8;put('cartpour.com',y,`600 45px ${TF}`,'#5b21b6');put(loc('What can you make tonight?'),y-=62,`600 45px ${TF}`,'#1a1440');
+ x.fillStyle='rgba(26,20,64,.2)';x.fillRect(m,y-=82,w,3);
+ const[il,ip]=fit([...new Set(c.i.map(i=>loc(i.k)))].join('\u00a0· '),45,32,3,[400,TF]),[nl,np]=fit(c.dn||c.n,114,60,2,[700,DF]);y-=40;
+ il.reverse().forEach(t=>{put(t,y,`400 ${ip}px ${TF}`,'#3a2f63');y-=ip*1.35});y-=20;nl.reverse().forEach(t=>{put(t,y,`700 ${np}px ${DF}`,'#1a1440');y-=np*1.05});
+ const s=Math.min(720,y-190);x.drawImage(g,(W-s)/2,170+(y-190-s)/2,s,s);
+ return new Promise((ok,no)=>v.toBlob(b=>b?ok(new File([b],slug(c.n)+'.jpg',{type:'image/jpeg'})):no(Error('no picture')),'image/jpeg',.9))}
 function shareRecipe(c,box){const a=box?[...box.querySelectorAll('.amt')].map(x=>x.textContent):c.i.map(x=>x.t);
  const n=c.dn||c.n,t=`${n}\n\n${a.map(x=>'- '+x).join('\n')}${c.g.length?'\n'+loc('Garnish: '+c.g.map(gname).join(', ')):''}\n\n${c.st.split(';').map((x,i)=>`${i+1}. ${x}`).join('\n')}`;
  const u=/^https?:/.test(location.protocol)?location.origin+location.pathname+'#r/'+slug(c.n):undefined;
  if(window.BarCartApp)BarCartApp.share(n,t); // the Android app: its own share sheet (WebView has no Web Share)
- else if(navigator.share)navigator.share({title:n,text:t,url:u}).catch(()=>{});else copyText(t+(u?'\n'+u:''),'Recipe copied')}
+ else{const d={title:n,text:t,url:u},copy=()=>copyText(t+(u?'\n'+u:''),'Recipe copied');if(!navigator.share)return copy();
+  if(!navigator.canShare?.({files:[new File([''],'a.jpg',{type:'image/jpeg'})]}))return navigator.share(d).catch(()=>{});
+  shareCard(c).then(f=>navigator.share({...d,files:[f]})).catch(e=>{if(e.name!=='AbortError')copy()})}}
 // keep the screen on while a recipe is open, so the phone doesn't lock mid-pour
 let LOCK=null;
 async function wake(){const want=[...document.querySelectorAll('.c details[open],#rec .c')].some(x=>x.offsetParent);
@@ -2541,7 +2595,21 @@ q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add(q.value)}};
 document.addEventListener('touchstart',()=>{},{passive:true});
 draw();
 // open the recipe a link names, and follow Back/Forward between recipes
-const openHash=()=>{const c=fromHash();if(c){VIA=history.state?.via||'';tab('t2',c.n,'replace')}else if(!location.hash&&CUR)shutRec('none')};
+// a link can carry bottles: #add=gin,lime-juice (or #z=… for the Zero Proof shelf) adds them at once, with Undo; #bar=…&fav=…&z=… (the bar link)
+// asks first. Names it doesn't know are skipped, nothing already here is removed, and the list leaves the address once it is read
+const linked=()=>{const h=new URLSearchParams(location.hash.slice(1)),ask=h.has('bar');if(!ask&&!h.has('add')&&!h.has('z'))return false;
+ const get=(p,l,have)=>{const w=(h.get(p)||'').split(',');return l.filter(k=>w.includes(slug(k))&&!have.has(k))},
+  b=get(ask?'bar':'add',keys,sel),z=get('z',ZGR.flatMap(g=>g[1].split(',')),zsel),f=get('fav',[...DB,...ZDB].map(c=>c.n),FAV),n=b.length+z.length,
+  show=p=>{if((BOOK()===ZDB)!==p)setPage(p?'zero':'bar');if(!$('t2').hidden)tab('t1')};
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ if(!ask){show(!h.has('add'));addSet(h.has('add')?b:z,!h.has('add'));return true}
+ if(!n&&!f.length){toast('This bar is already here');return true}
+ $('askt').textContent=[n&&`${n} bottle${n>1?'s':''}`,f.length&&`${f.length} favorite${f.length>1?'s':''}`].filter(Boolean).join(' and ')+' from your link. What’s already here stays.';
+ $('ask').onclick=e=>{const y=e.target.value;if(e.target===$('ask')||e.target.type==='button')$('ask').close();if(!y)return;
+  b.forEach(k=>sel.add(k));z.forEach(k=>zsel.add(k));f.forEach(k=>FAV.add(k));try{localStorage.setItem('barFav',JSON.stringify([...FAV]))}catch(x){}
+  BN=null;zdraw();draw();show(!b.length&&!!z.length);scrollTo(0,0);toast('Bar added')};
+ $('ask').showModal();return true};
+const openHash=()=>{if(linked())return;const c=fromHash();if(c){VIA=history.state?.via||'';tab('t2',c.n,'replace')}else if(!location.hash&&CUR)shutRec('none')};
 openHash();addEventListener('popstate',openHash);
 </script>
 </body>

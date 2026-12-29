@@ -108,9 +108,12 @@ h1 { font-size: clamp(40px, 12vw, 60px); line-height: .98; letter-spacing: -.035
 @media (prefers-color-scheme: dark) { .slab b { background-image: linear-gradient(120deg, #ff9be2, #c4b5fd); } }
 .slab b.pop { animation: pop 420ms cubic-bezier(.34,1.56,.64,1); }
 @keyframes pop { from { transform: scale(.6); opacity: .2; } }
+.slab .btn { min-width: 15.5em; margin: 8px 0 4px; font-size: 16px; font-variant-numeric: tabular-nums; }
+@media (max-width: 699px) { .slab { min-height: 124px; } .slab .btn { width: 100%; } }
 @media (max-width: 699px) { .slab:lang(es) .n { font-size: clamp(13px, 4.1vw, 21px); } }
 @media (min-width: 700px) { .slab { min-height: 52px; padding: 6px 24px; } .slab .n { font-size: 24px; } .slab .a { font-size: 15px; } }
-@media (min-width: 700px) and (max-width: 899px) { .slab:lang(es) { flex-flow: column; align-items: flex-start; min-height: 64px; } } /* always two lines here, or the page moves when a longer count wraps */
+@media (min-width: 700px) and (max-width: 1179px) { .slab { display: grid; grid-template-columns: 1fr auto; min-height: 80px; } .slab .btn { grid-area: 1 / 2 / 3; align-self: center; margin: 0; } } /* always two lines here, or the page moves when a longer count wraps */
+@media (min-width: 700px) and (max-width: 819px) { .slab .n { font-size: 19px; } }
 /* glasses: each row stands on a shelf whose front edge carries the names. The shelves are one repeating background */
 .gls { --row: calc(var(--gap) + var(--gh) + var(--nh)); --gap: 16px; list-style: none; margin: 0 calc(var(--post) - var(--in)); padding: 0 calc(var(--in) - var(--post)); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: var(--row);
   background: linear-gradient(transparent calc(var(--row) - var(--nh)), var(--lip) 0, var(--lip) calc(var(--row) - var(--nh) + 2px), var(--s1) 0, var(--s2)) 0 0 / 100% var(--row); }

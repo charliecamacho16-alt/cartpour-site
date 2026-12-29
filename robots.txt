@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://cartpour.com/sitemap.xml
+Sitemap: https://cartpour.com/sitemap-recipes.xml
